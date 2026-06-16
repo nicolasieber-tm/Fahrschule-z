@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fahrschule Z – Redesign-Vorschau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1623;
+  --ink-soft:#3a4456;
+  --muted:#6b7488;
+  --line:#e7eaf0;
+  --bg:#ffffff;
+  --bg-soft:#f6f8fb;
+  --bg-soft2:#eef2f8;
+  --red:#e11d2a;
+  --red-dark:#b3121d;
+  --red-soft:#fde8e9;
+  --gold:#f5b301;
+  --green:#16a34a;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(16,22,35,.06),0 2px 8px rgba(16,22,35,.05);
+  --shadow:0 10px 30px rgba(16,22,35,.10);
+  --shadow-lg:0 24px 60px rgba(16,22,35,.18);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:'Inter','Plus Jakarta Sans',system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:none;cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap;
+  border-radius:999px;padding:.85rem 1.5rem;font-size:.98rem;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(225,29,42,.32)}
+.btn-red:hover{background:var(--red-dark);box-shadow:0 12px 28px rgba(225,29,42,.4)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--bg-soft)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#1c2536}
+.btn-lg{padding:1.05rem 1.9rem;font-size:1.05rem}
+.center{text-align:center}
+
+/* ---------- HEADER ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.25rem;cursor:pointer}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:1.25rem;font-weight:800;box-shadow:0 6px 16px rgba(225,29,42,.35)}
+.logo small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+.mainnav{display:flex;gap:.3rem;align-items:center}
+.mainnav a{padding:.55rem .8rem;border-radius:10px;font-weight:600;font-size:.95rem;color:var(--ink-soft);cursor:pointer}
+.mainnav a:hover{background:var(--bg-soft);color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:.7rem;flex:none}
+.nav-cta>*{flex:none}
+.logo{flex:none}
+.phone-link{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);flex:none}
+.phone-link:hover{background:var(--bg-soft);border-color:var(--ink)}
+.phone-link svg{width:18px;height:18px;color:var(--red)}
+.shop-link{display:flex;align-items:center;gap:.45rem;font-weight:700;font-size:.95rem;color:var(--ink);padding:.5rem .75rem;border-radius:10px;border:1.5px solid var(--line);cursor:pointer}
+.shop-link:hover{background:var(--bg-soft);border-color:var(--ink)}
+.shop-link svg{width:17px;height:17px;color:var(--red)}
+@media(max-width:860px){.shop-link span{display:none}.shop-link{padding:.5rem}}
+@media(max-width:680px){.shop-link{display:none}}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+.burger span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;margin:5px 0;transition:.25s}
+
+/* ---------- HERO (Vollbild, zentriert, Stock-Hintergrund) ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background-image:linear-gradient(180deg,rgba(15,22,35,.60) 0%,rgba(15,22,35,.66) 50%,rgba(15,22,35,.82) 100%),
+    url('https://images.unsplash.com/photo-1683220042545-ef1348b2cfb6?fm=jpg&q=70&w=2400&auto=format&fit=crop&ixlib=rb-4.1.0');
+  background-size:cover;background-position:center 58%}
+.hero-inner{max-width:840px;margin:0 auto;text-align:center;padding:112px 0 120px}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.35)}
+.hero h1 .hl{color:#ff5a63}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:rgba(255,255,255,.92);margin:1.3rem auto 2rem;max-width:34em}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.hero .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.20);border-color:#fff}
+.hero-trust{display:flex;gap:1.5rem;margin-top:2.1rem;flex-wrap:wrap;justify-content:center}
+.hero-trust .t{display:flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:600;color:#fff}
+.hero-trust .t svg{width:18px;height:18px;color:#4ade80;flex:none}
+.hero-rating{display:flex;align-items:center;gap:.55rem;margin-bottom:1.4rem;justify-content:center}
+.stars{color:var(--gold);font-size:1.05rem;letter-spacing:1px}
+.hero-rating span{font-size:.9rem;color:rgba(255,255,255,.85);font-weight:600}
+.hero-kicker{display:inline-block;font-family:'Plus Jakarta Sans';font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.95rem;color:#fff;background:var(--red);padding:.35rem .9rem;border-radius:999px;margin-bottom:1rem;box-shadow:0 6px 18px rgba(225,29,42,.4)}
+.hero-credit{position:absolute;right:10px;bottom:8px;font-size:.66rem;color:rgba(255,255,255,.5)}
+.hero-credit a{color:rgba(255,255,255,.6)}
+
+/* 4-Schritte-Leiste unter dem Hero */
+.stepband{background:var(--bg-soft);border-bottom:1px solid var(--line)}
+.stepband .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.sb{display:flex;align-items:center;gap:.85rem;padding:20px 20px;position:relative}
+.sb+.sb:before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:1px;background:var(--line)}
+.sb .n{width:36px;height:36px;border-radius:10px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-weight:800;flex:none}
+.sb b{display:block;font-size:.96rem;line-height:1.2}
+.sb span{font-size:.8rem;color:var(--muted)}
+
+/* ---------- LOGOS / META BAR ---------- */
+.metabar{background:var(--ink);color:#fff}
+.metabar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:16px 22px;font-size:.9rem}
+.metabar .m{display:flex;align-items:center;gap:.55rem;font-weight:600;opacity:.95}
+.metabar svg{width:18px;height:18px;color:var(--gold);flex:none}
+
+/* ---------- SECTIONS ---------- */
+section.block{padding:80px 0}
+.sec-head{max-width:660px;margin:0 auto 48px;text-align:center}
+.sec-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;margin:.5rem 0 .6rem}
+.sec-head p{color:var(--ink-soft);font-size:1.08rem}
+
+/* services grid */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;background:var(--red-soft);color:var(--red)}
+.card .ic svg{width:26px;height:26px}
+.card h3{font-size:1.2rem;margin-bottom:.5rem}
+.card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:1rem}
+.card .more{font-weight:700;color:var(--red);font-size:.92rem;display:inline-flex;align-items:center;gap:.35rem}
+.card:hover .more{gap:.6rem}
+.card .tag{position:absolute;top:18px;right:18px;background:var(--bg-soft2);color:var(--ink-soft);font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:999px}
+
+/* steps */
+.steps{position:relative}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center}
+.step .num{width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;margin:0 auto 14px;font-size:1.1rem}
+.step h4{font-size:1.02rem;margin-bottom:.35rem}
+.step p{font-size:.86rem;color:var(--muted)}
+
+/* regions */
+.region-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.region{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
+.region:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.region .top{height:120px;background:linear-gradient(135deg,#1c2536,#0f1623);position:relative;color:#fff;display:flex;align-items:flex-end;padding:18px}
+.region .top .pin{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.14);width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.region .top .pin svg{width:20px;height:20px}
+.region .top h3{font-size:1.18rem}
+.region .body{padding:20px}
+.region .body ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.region .body li{font-size:.82rem;background:var(--bg-soft);border:1px solid var(--line);padding:.3rem .6rem;border-radius:999px;color:var(--ink-soft);font-weight:600}
+
+/* why / features */
+.why{background:var(--bg-soft)}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat{background:#fff;border-radius:16px;padding:24px;border:1px solid var(--line)}
+.feat .ic{width:46px;height:46px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+.feat .ic svg{width:23px;height:23px}
+.feat h4{font-size:1.05rem;margin-bottom:.4rem}
+.feat p{font-size:.9rem;color:var(--ink-soft)}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+.price{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+.price.feature{border:2px solid var(--red);box-shadow:var(--shadow);position:relative}
+.price.feature .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:.35rem .9rem;border-radius:999px;text-transform:uppercase}
+.price h3{font-size:1.15rem;margin-bottom:.3rem}
+.price .amt{font-size:2.4rem;font-weight:800;font-family:'Plus Jakarta Sans';margin:.3rem 0}
+.price .amt small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.price ul{list-style:none;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.price li{display:flex;gap:.55rem;font-size:.93rem;color:var(--ink-soft)}
+.price li svg{width:18px;height:18px;color:var(--green);flex:none;margin-top:2px}
+.price .btn{margin-top:auto;justify-content:center}
+
+/* testimonials */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.testi .stars{margin-bottom:.7rem}
+.testi p{font-size:.97rem;color:var(--ink-soft);margin-bottom:1.1rem}
+.testi .who{display:flex;align-items:center;gap:.7rem}
+.testi .av{width:42px;height:42px;border-radius:50%;background:var(--bg-soft2);display:grid;place-items:center;font-weight:800;color:var(--ink)}
+.testi .who b{display:block;font-size:.92rem}
+.testi .who span{font-size:.8rem;color:var(--muted)}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+.qa button{width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:1.02rem;color:var(--ink);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-soft)}
+.qa .ans p{padding:0 20px 18px}
+.qa.open .ans{max-height:240px}
+.qa .chev{transition:.25s;flex:none}
+.qa.open .chev{transform:rotate(180deg)}
+
+/* CTA band */
+.ctaband{background:linear-gradient(135deg,#e11d2a,#b3121d);color:#fff;border-radius:26px;padding:54px;text-align:center;position:relative;overflow:hidden}
+.ctaband:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 20% 0%,rgba(255,255,255,.18),transparent 60%)}
+.ctaband h2{font-size:clamp(1.8rem,3.2vw,2.5rem);position:relative}
+.ctaband p{position:relative;opacity:.95;font-size:1.1rem;margin:.7rem auto 1.6rem;max-width:34em}
+.ctaband .btn{position:relative;background:#fff;color:var(--red)}
+.ctaband .btn:hover{background:#0f1623;color:#fff}
+
+/* ---------- FOOTER ---------- */
+footer.site{background:var(--ink);color:#cdd3df;padding:60px 0 30px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h5{color:#fff;font-size:1rem;margin-bottom:1rem;font-family:'Plus Jakarta Sans'}
+footer .logo{color:#fff;margin-bottom:1rem}
+footer a{color:#cdd3df;display:block;padding:.28rem 0;font-size:.92rem}
+footer a:hover{color:#fff}
+.foot-contact div{display:flex;gap:.6rem;margin-bottom:.7rem;font-size:.92rem;align-items:flex-start}
+.foot-contact svg{width:18px;height:18px;color:var(--gold);flex:none;margin-top:2px}
+.socials{display:flex;gap:.6rem;margin-top:1rem}
+.socials a{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.socials a:hover{background:var(--red)}
+.socials svg{width:20px;height:20px;color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:22px;font-size:.84rem;color:#8a93a6}
+.foot-bottom a{display:inline;color:#8a93a6}
+
+/* ---------- DETAIL VIEW ---------- */
+.detail{display:none}
+.detail.active{display:block}
+#view-home{display:none}
+#view-home.active{display:block}
+.detail-hero{background:linear-gradient(180deg,#f3f6fb,#fff);padding:42px 0 10px;border-bottom:1px solid var(--line)}
+.crumb{font-size:.85rem;color:var(--muted);font-weight:600;margin-bottom:1rem;display:flex;gap:.4rem;align-items:center}
+.crumb a{color:var(--red);cursor:pointer}
+.detail-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;max-width:16em}
+.detail-hero p{font-size:1.12rem;color:var(--ink-soft);max-width:38em;margin:1rem 0 1.6rem}
+.detail-body{padding:54px 0}
+.detail-cols{display:grid;grid-template-columns:1.6fr .9fr;gap:42px;align-items:start}
+.prose h2{font-size:1.5rem;margin:1.6rem 0 .7rem}
+.prose h2:first-child{margin-top:0}
+.prose p{color:var(--ink-soft);margin-bottom:1rem}
+.prose ul{margin:0 0 1.2rem 1.1rem;color:var(--ink-soft)}
+.prose li{margin-bottom:.45rem}
+.aside{position:sticky;top:90px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.aside h3{font-size:1.15rem;margin-bottom:.3rem}
+.aside .price-line{font-size:2rem;font-weight:800;font-family:'Plus Jakarta Sans';margin:.4rem 0 .2rem}
+.aside .price-line small{font-size:.9rem;color:var(--muted);font-weight:600}
+.aside ul{list-style:none;margin:1rem 0;display:flex;flex-direction:column;gap:.55rem}
+.aside li{display:flex;gap:.5rem;font-size:.9rem;color:var(--ink-soft)}
+.aside li svg{width:17px;height:17px;color:var(--green);flex:none;margin-top:2px}
+.aside .btn{width:100%;justify-content:center;margin-top:.4rem}
+
+/* location page extras */
+.lehrer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1rem 0 .5rem}
+.lehrer{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.lehrer .lh{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem}
+.lehrer .lav{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none}
+.lehrer .lh b{font-size:1.02rem;display:block;line-height:1.2}
+.lehrer .lh span{font-size:.78rem;color:var(--muted)}
+.lehrer .meta{font-size:.85rem;color:var(--ink-soft);margin-bottom:.3rem}
+.lehrer .meta b{color:var(--ink)}
+.lehrer .pr{display:inline-block;margin-top:.5rem;background:var(--red-soft);color:var(--red);font-weight:800;font-size:.85rem;padding:.25rem .6rem;border-radius:999px}
+.gebiet{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 1rem}
+.gebiet span{font-size:.8rem;background:var(--bg-soft);border:1px solid var(--line);padding:.28rem .55rem;border-radius:8px;color:var(--ink-soft)}
+.treff-list{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem;list-style:none}
+.treff-list li{display:flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:600;color:var(--ink-soft);background:var(--bg-soft);padding:.4rem .7rem;border-radius:10px}
+.treff-list li svg{width:15px;height:15px;color:var(--red)}
+@media(max-width:680px){.lehrer-grid{grid-template-columns:1fr}}
+
+/* theorie shop products */
+.shop-cats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 1.4rem}
+.shop-cats span{font-size:.82rem;font-weight:600;background:var(--bg-soft);border:1px solid var(--line);padding:.35rem .7rem;border-radius:999px;color:var(--ink-soft)}
+.shop-cats span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:.6rem 0 1rem}
+.shop-item{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;gap:.9rem;align-items:flex-start}
+.shop-item .ph{width:54px;height:54px;border-radius:11px;background:var(--bg-soft2);display:grid;place-items:center;color:var(--muted);flex:none;font-size:.62rem;font-weight:700;text-align:center;line-height:1.1}
+.shop-item b{display:block;font-size:.98rem;margin-bottom:.15rem}
+.shop-item .typ{font-size:.78rem;color:var(--muted)}
+.shop-item .pp{display:block;margin-top:.55rem;margin-bottom:.6rem;font-weight:800;font-size:.85rem;color:var(--red)}
+.shop-item .btn-mini{font-size:.8rem;font-weight:700;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:.35rem .7rem;display:inline-block}
+@media(max-width:680px){.shop-grid{grid-template-columns:1fr}}
+
+/* standort-listen (nothelfer / vku) */
+.ort-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.7rem 0 1.2rem}
+.ort-card{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:#fff;display:flex;flex-direction:column}
+.ort-card .on{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem}
+.ort-card .kt{font-size:.66rem;font-weight:800;letter-spacing:.04em;background:var(--bg-soft2);color:var(--ink-soft);padding:.12rem .4rem;border-radius:6px}
+.ort-card .ad{font-size:.86rem;color:var(--ink-soft);margin:.35rem 0 .15rem}
+.ort-card .ti{font-size:.79rem;color:var(--muted)}
+.ort-card .nextdate{margin-top:.6rem;padding:.7rem .8rem;background:var(--bg-soft);border-radius:11px}
+.ort-card .nextdate .ndl{display:block;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.ort-card .nextdate .nd-date{font-weight:800;font-size:.98rem;color:var(--ink)}
+.ort-card .nextdate .nd-time{font-size:.8rem;color:var(--muted);margin-bottom:.35rem}
+.ort-card .nextdate b{font-size:.82rem;font-weight:700}
+.ort-card .nextdate b.ok{color:var(--green)}
+.ort-card .nextdate b.low{color:var(--red)}
+.ort-card .lks{display:flex;gap:.9rem;margin-top:.7rem;align-items:center}
+.ort-card .lks a{font-size:.79rem;font-weight:700;color:var(--ink-soft);cursor:pointer}
+.ort-card .lks a:hover{color:var(--ink)}
+.ort-card .lks a.bk{margin-left:auto;color:#fff;background:var(--red);padding:.4rem .8rem;border-radius:8px}
+.ort-card .lks a.bk:hover{background:var(--red-dark);color:#fff}
+.ort-card.tbd{background:var(--bg-soft);border-style:dashed}
+
+/* Schweizkarte Nothelfer-Standorte */
+.ch-map{background:linear-gradient(180deg,#f6f8fb,#eef2f8);border:1px solid var(--line);border-radius:18px;padding:14px 14px 6px;margin:.5rem 0 1.7rem}
+.ch-map svg{width:100%;height:auto;display:block;max-height:470px}
+.ch-loading{padding:64px 0;text-align:center;color:var(--muted);font-size:.9rem}
+.cantons .canton{fill:#e6ecf6;stroke:#fff;stroke-width:1}
+.ch-silhouette{fill:#dbe2ee;stroke:#c2ccdb;stroke-width:1.5;stroke-linejoin:round}
+.ch-pin{cursor:pointer}
+.ch-pin .pin{fill:var(--red);transition:fill .12s}
+.ch-pin .pindot{fill:#fff;pointer-events:none}
+.ch-pin .pincnt{fill:var(--red);font-size:7px;font-weight:800;text-anchor:middle;font-family:sans-serif;pointer-events:none}
+.ch-pin:hover .pin{fill:var(--red-dark)}
+.ch-pin .halo{fill:var(--red);opacity:.16}
+.ch-pin .dot{fill:var(--red);stroke:#fff;stroke-width:2;transition:r .12s ease}
+.ch-pin .cnt{fill:#fff;font-size:8px;font-weight:800;text-anchor:middle;font-family:sans-serif;pointer-events:none}
+.ch-pin:hover .dot{r:9.5}
+.ch-pin:hover .halo{opacity:.32}
+.ch-hint{text-align:center;font-size:.8rem;color:var(--muted);padding:.5rem 0 .2rem}
+.ch-tip{position:fixed;z-index:120;background:var(--ink);color:#fff;font-size:.8rem;font-weight:700;padding:.35rem .65rem;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .1s;white-space:nowrap;box-shadow:var(--shadow);transform:translateY(-50%)}
+.ch-tip.show{opacity:1}
+@media(max-width:680px){.ort-list{grid-template-columns:1fr}}
+
+/* kurs-standort musterseite */
+.infobox{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:1.2rem 0}
+.infobox .row{display:flex;gap:.7rem;padding:.5rem 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.infobox .row:last-child{border-bottom:none}
+.infobox .row svg{width:18px;height:18px;color:var(--red);flex:none;margin-top:2px}
+.infobox .row b{display:block}
+.infobox .row span{color:var(--ink-soft)}
+.seobox{background:#0f1623;color:#cdd3df;border-radius:14px;padding:18px 20px;margin:1.4rem 0;font-size:.85rem}
+.seobox .lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#8a93a6;font-weight:700;margin-bottom:.5rem}
+.seobox .url{color:#6db1ff;word-break:break-all}
+.seobox .ttl{color:#fff;font-weight:700;margin:.5rem 0 .2rem;font-size:.95rem}
+.seobox code{background:rgba(255,255,255,.08);padding:.1rem .35rem;border-radius:5px}
+.datechips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+.datechips span{font-size:.85rem;font-weight:700;background:var(--red-soft);color:var(--red);padding:.4rem .7rem;border-radius:999px}
+
+/* nächste-termine frame */
+.termin-frame{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin:.4rem 0 1.6rem;box-shadow:var(--shadow-sm)}
+.termin-frame .th{background:var(--ink);color:#fff;padding:.8rem 1.1rem;font-weight:700;font-size:.96rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.termin-row{display:flex;align-items:center;gap:1rem;padding:.85rem 1.1rem;border-top:1px solid var(--line);background:#fff}
+.termin-row:hover{background:var(--bg-soft)}
+.termin-row .dt{font-weight:700;font-size:.96rem;flex:1;min-width:0}
+.termin-row .dt .tm{font-size:.8rem;color:var(--muted);font-weight:500;margin-top:.1rem}
+.termin-row .pl{font-size:.82rem;font-weight:700;color:var(--green);white-space:nowrap}
+.termin-row .pl.low{color:var(--red)}
+.termin-row .btn{padding:.5rem 1.1rem;font-size:.85rem}
+@media(max-width:560px){.termin-row{flex-wrap:wrap;gap:.45rem}.termin-row .btn{width:100%;justify-content:center}}
+/* booking: kurstermin-option pleasant scroll */
+.opt-list.scroll{max-height:330px;overflow-y:auto;padding-right:.2rem}
+
+/* ---------- BOOKING OVERLAY ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:24px;overflow-y:auto;
+  background:rgba(15,22,35,.55);backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:24px;width:100%;max-width:760px;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden;position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal-head{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.modal-head h3{font-size:1.15rem}
+.modal-head .close{background:var(--bg-soft);border:none;width:38px;height:38px;border-radius:11px;cursor:pointer;font-size:1.3rem;color:var(--ink-soft);display:grid;place-items:center;flex:none}
+.modal-head .close:hover{background:var(--bg-soft2)}
+.progress{display:flex;gap:6px;padding:18px 26px 0}
+.progress .seg{height:6px;flex:1;border-radius:99px;background:var(--bg-soft2);transition:.3s}
+.progress .seg.done{background:var(--red)}
+.steplabel{padding:14px 26px 0;font-size:.8rem;font-weight:700;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.modal-body{padding:10px 26px 26px;min-height:300px}
+.modal-body h4{font-size:1.35rem;margin:.3rem 0 .3rem}
+.modal-body .desc{color:var(--muted);margin-bottom:1.3rem;font-size:.95rem}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:flex;gap:.85rem;align-items:flex-start;transition:.15s;background:#fff;text-align:left;font-family:inherit}
+.opt:hover{border-color:var(--red);background:var(--red-soft)}
+.opt.sel{border-color:var(--red);background:var(--red-soft);box-shadow:0 0 0 3px rgba(225,29,42,.12)}
+.opt .oic{width:42px;height:42px;border-radius:11px;background:var(--bg-soft);display:grid;place-items:center;color:var(--red);flex:none}
+.opt.sel .oic{background:#fff}
+.opt .oic svg{width:22px;height:22px}
+.opt b{display:block;font-size:.98rem;margin-bottom:.15rem}
+.opt span{font-size:.82rem;color:var(--muted);line-height:1.4}
+.opt-list{display:flex;flex-direction:column;gap:10px}
+
+/* calendar */
+.cal-wrap{display:grid;grid-template-columns:1fr;gap:18px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.cal-head b{font-size:1.05rem}
+.cal-nav{display:flex;gap:.4rem}
+.cal-nav button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1rem;display:grid;place-items:center}
+.cal-nav button:hover{border-color:var(--ink)}
+.cal-nav button:disabled{opacity:.35;cursor:not-allowed}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-grid .dow{text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);padding:4px 0;text-transform:uppercase}
+.day{aspect-ratio:1;border:1.5px solid transparent;border-radius:11px;background:var(--bg-soft);cursor:pointer;font-family:inherit;font-weight:600;font-size:.95rem;display:grid;place-items:center;transition:.12s;color:var(--ink)}
+.day:hover:not(.disabled){border-color:var(--red);color:var(--red)}
+.day.disabled{opacity:.3;cursor:not-allowed;background:transparent}
+.day.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.day.empty{background:none;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:.6rem}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.6rem;cursor:pointer;font-family:inherit;font-weight:600;font-size:.9rem;transition:.12s}
+.slot:hover{border-color:var(--red);color:var(--red)}
+.slot.sel{background:var(--red);color:#fff;border-color:var(--red)}
+.slot.disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots-empty{color:var(--muted);font-size:.9rem;padding:1rem 0}
+
+/* form */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.35rem}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:.75rem .85rem;font-family:inherit;font-size:.95rem;background:#fff;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,42,.12)}
+.field.err input,.field.err select{border-color:var(--red)}
+.field .msg{color:var(--red);font-size:.78rem;margin-top:.25rem;display:none}
+.field.err .msg{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap}
+.choice{border:1.5px solid var(--line);border-radius:10px;padding:.55rem .9rem;cursor:pointer;font-weight:600;font-size:.88rem;background:#fff}
+.choice.sel{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+
+/* summary / confirm */
+.summary{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:1rem}
+.summary .sl{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.summary .sl:last-child{border-bottom:none}
+.summary .sl span{color:var(--muted)}
+.summary .sl b{text-align:right}
+.confirm-ico{width:74px;height:74px;border-radius:50%;background:var(--red-soft);display:grid;place-items:center;margin:0 auto 1rem}
+.confirm-ico svg{width:40px;height:40px;color:var(--green)}
+.preview-note{background:#fff7e6;border:1px solid #f5d98b;color:#8a6500;border-radius:12px;padding:.7rem .9rem;font-size:.84rem;margin-top:1rem;display:flex;gap:.5rem;align-items:flex-start}
+.preview-note svg{width:17px;height:17px;flex:none;margin-top:2px}
+
+.modal-foot{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;align-items:center;background:var(--bg-soft)}
+.modal-foot .back{background:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;color:var(--ink-soft);font-size:.95rem;display:flex;align-items:center;gap:.3rem;padding:.6rem}
+.modal-foot .back:hover{color:var(--ink)}
+.modal-foot .back.hide{visibility:hidden}
+.modal-foot .next{min-width:150px;justify-content:center}
+.modal-foot .next:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+
+/* floating mobile cta */
+.floatcta{display:none}
+
+/* floating WhatsApp button */
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:transform .15s ease}
+.wa-fab:hover{transform:scale(1.07)}
+.wa-fab svg{width:30px;height:30px;color:#fff}
+.wa-fab .wa-pulse{position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.55;animation:waPulse 2.4s ease-out infinite;z-index:-1}
+@keyframes waPulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+@media(max-width:680px){.wa-fab{bottom:86px;right:16px;width:52px;height:52px}.wa-fab svg{width:27px;height:27px}}
+
+/* hero offer badge */
+.hero-offer{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#3a2c00;font-weight:800;font-size:.92rem;padding:.5rem 1.05rem;border-radius:999px;margin-bottom:1.1rem;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.hero-offer svg{width:17px;height:17px}
+
+/* featured service card (Auto) */
+.card.card-feature{border:2px solid var(--red);box-shadow:var(--shadow)}
+.card.card-feature .ic{background:var(--red);color:#fff}
+.card.card-feature .tag{background:var(--red);color:#fff}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .hero-inner{padding:78px 0 86px}
+  .cards,.region-wrap,.testi-grid,.price-grid{grid-template-columns:1fr 1fr}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .steps-grid{grid-template-columns:1fr 1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .detail-cols{grid-template-columns:1fr}
+  .aside{position:static}
+}
+@media(max-width:680px){
+  .mainnav,.phone-link{display:none}
+  .burger{display:block}
+  .nav{height:64px}
+  .nav-cta{gap:.5rem}
+  .nav-cta .btn-red{padding:.62rem 1rem;font-size:.88rem}
+  .cards,.region-wrap,.testi-grid,.price-grid,.feat-grid,.steps-grid{grid-template-columns:1fr}
+  .hero-inner{padding:60px 0 64px}
+  .hero-offer{font-size:.82rem;padding:.45rem .85rem;white-space:normal;text-align:left;max-width:100%;line-height:1.3}
+  .metabar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1rem;font-size:.84rem;padding:16px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  .opt-grid,.row2{grid-template-columns:1fr 1fr}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .ctaband{padding:38px 22px}
+  section.block{padding:52px 0}
+  .ch-map svg{max-height:62vh}
+  .field input,.field select,.field textarea{font-size:16px}
+  /* Buchung als Bottom-Sheet */
+  .overlay{padding:0;align-items:flex-end}
+  .modal{max-width:100%;margin:0;border-radius:20px 20px 0 0;max-height:94vh;display:flex;flex-direction:column;animation:sheetUp .28s ease}
+  .modal-head{padding:15px 18px}
+  .progress{padding:13px 18px 0}
+  .steplabel{padding:11px 18px 0}
+  .modal-body{padding:8px 18px 18px;min-height:0;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+  .modal-foot{padding:13px 18px}
+  .floatcta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .floatcta .btn{flex:1;justify-content:center;padding:.8rem}
+  body{padding-bottom:70px}
+  .mobile-menu.open{display:block}
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@media(max-width:430px){
+  .logo small{display:none}
+  .logo{font-size:1.08rem;gap:.45rem}
+  .logo .mark{width:34px;height:34px;font-size:1.1rem}
+  .hero h1{font-size:2.05rem}
+  .sec-head h2{font-size:1.6rem}
+  .opt-grid,.row2{grid-template-columns:1fr}
+  .modal-foot .next{min-width:118px}
+  .modal-foot .back{padding:.6rem .2rem}
+  .price .amt{font-size:2.1rem}
+}
+.mobile-menu{display:none;position:fixed;inset:72px 0 0;background:#fff;z-index:45;padding:20px;overflow-y:auto}
+.mobile-menu a{display:block;padding:.9rem .6rem;font-weight:700;font-size:1.1rem;border-bottom:1px solid var(--line);cursor:pointer}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo" onclick="go('home')">
+      <div class="mark">Z</div>
+      <div>Fahrschule&nbsp;Z<small>Aargau · Zürich</small></div>
+    </div>
+    <nav class="mainnav">
+      <a onclick="go('auto')">Auto</a>
+      <a onclick="go('nothelfer')">Nothelferkurs</a>
+      <a onclick="go('vku')">VKU</a>
+      <a onclick="go('motorrad')">Motorrad</a>
+      <a onclick="go('weiterbildung')">Weiterbildung</a>
+      <a onclick="go('home');scrollToId('regionen')">Regionen</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="shop-link" onclick="go('theorie')" title="Theorie-Shop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span>Shop</span>
+      </a>
+      <a class="phone-link" href="tel:+41765063939" aria-label="Anrufen: 076 506 39 39" title="076 506 39 39">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <button class="btn btn-red" onclick="openBooking()">Termin buchen</button>
+      <button class="burger" onclick="toggleMenu()" aria-label="Menü"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="go('auto');toggleMenu()">Auto-Fahrschule</a>
+  <a onclick="go('nothelfer');toggleMenu()">Nothelferkurs</a>
+  <a onclick="go('vku');toggleMenu()">VKU – Verkehrskunde</a>
+  <a onclick="go('motorrad');toggleMenu()">Motorrad Grundkurs</a>
+  <a onclick="go('weiterbildung');toggleMenu()">Weiterbildung / CZV</a>
+  <a onclick="go('theorie');toggleMenu()">🛒 Theorie-Shop</a>
+  <a onclick="go('home');scrollToId('regionen');toggleMenu()">Regionen</a>
+  <a href="tel:+41765063939">📞 076 506 39 39</a>
+</div>
+
+<!-- ============ HOME VIEW ============ -->
+<main id="view-home" class="active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-offer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        1. Fahrlektion gratis – unverbindlich kennenlernen
+      </div>
+      <h1>Dein Führerschein<br><span class="hl">von A bis Z</span><br>entspannt ans Ziel.</h1>
+      <p class="lead">Fahrschule Z begleitet dich in Baden, Wettingen, Brugg, Aarau, Lenzburg und Zürich + Region. Geduldig, mehrsprachig und mit der ersten Schnupperlektion gratis.</p>
+      <div class="hero-cta">
+        <button class="btn btn-red btn-lg" onclick="openBooking()">Gratis Schnupperlektion buchen</button>
+        <a class="btn btn-ghost btn-lg" href="tel:+41765063939">Direkt anrufen</a>
+      </div>
+      <div class="hero-trust">
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Ab CHF 49 pro Lektion</div>
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Schalt- &amp; Automatik</div>
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Abholung zu Hause</div>
+      </div>
+    </div>
+    <div class="hero-credit">Foto: Marlon Medau / Unsplash</div>
+  </section>
+
+  <!-- META BAR (direkt am dunklen Hero) -->
+  <div class="metabar">
+    <div class="wrap">
+      <div class="m"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg> Seit 1995 im Aargau &amp; Zürich</div>
+      <div class="m"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg> Staatlich geprüfte Fahrlehrer</div>
+      <div class="m"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg> Mehrsprachiger Unterricht</div>
+      <div class="m"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg> ASA-anerkannte Kurse</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="block" id="angebote">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Unser Angebot</div>
+        <h2>Alles für deinen Führerschein – aus einer Hand</h2>
+        <p>Von der ersten Fahrstunde über den Nothelferkurs bis zur Weiterbildung. Klick dich rein und buche direkt.</p>
+      </div>
+      <div class="cards" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- WEG ZUM FÜHRERSCHEIN -->
+  <section class="block steps" style="background:var(--bg-soft)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Dein Weg</div>
+        <h2>In 5 Schritten zur Fahrprüfung</h2>
+        <p>Strukturiert von der Vorschulung bis zur Prüfungsreife – du weisst immer, wo du stehst.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><div class="num">1</div><h4>Vorschulung</h4><p>Grundlagen der sicheren Fahrzeugbedienung.</p></div>
+        <div class="step"><div class="num">2</div><h4>Grundschulung</h4><p>Verkehrssituationen, Abstand &amp; Bremsen.</p></div>
+        <div class="step"><div class="num">3</div><h4>Manöver</h4><p>Einparken, Rückwärtsfahren, Hindernisse.</p></div>
+        <div class="step"><div class="num">4</div><h4>Hauptschulung</h4><p>Sicherheit in komplexen Situationen.</p></div>
+        <div class="step"><div class="num">5</div><h4>Perfektion</h4><p>Feinschliff &amp; Vorprüfung bis zur Reife.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGIONS -->
+  <section class="block" id="regionen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">In deiner Nähe</div>
+        <h2>Fahrstunden in deiner Region</h2>
+        <p>Auto-Fahrstunden mit Treffpunkt direkt am Bahnhof oder Abholung zu Hause. <br>Nothelfer- &amp; VKU-Kurse zusätzlich an vielen weiteren Standorten – siehe <a onclick="go('nothelfer')" style="color:var(--red);font-weight:700;cursor:pointer">Nothelferkurs</a> &amp; <a onclick="go('vku')" style="color:var(--red);font-weight:700;cursor:pointer">VKU</a>.</p>
+      </div>
+      <div class="region-wrap">
+        <div class="region">
+          <div class="top"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Baden · Wettingen · Brugg</h3></div>
+          <div class="body">
+            <ul><li>Baden</li><li>Wettingen</li><li>Brugg</li><li>Turgi</li><li>Windisch</li></ul>
+            <button class="btn btn-red" style="width:100%;justify-content:center;margin-bottom:.5rem" onclick="go('ort-baden')">Region ansehen</button>
+            <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="openBooking('auto','baden')">Direkt buchen</button>
+          </div>
+        </div>
+        <div class="region">
+          <div class="top"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Aarau · Lenzburg</h3></div>
+          <div class="body">
+            <ul><li>Aarau</li><li>Lenzburg</li><li>Bremgarten</li><li>Wohlen</li><li>Zofingen</li></ul>
+            <button class="btn btn-red" style="width:100%;justify-content:center;margin-bottom:.5rem" onclick="go('ort-aarau')">Region ansehen</button>
+            <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="openBooking('auto','aarau')">Direkt buchen</button>
+          </div>
+        </div>
+        <div class="region">
+          <div class="top"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Zürich · Dietikon</h3></div>
+          <div class="body">
+            <ul><li>Dietikon</li><li>Schlieren</li><li>Altstetten</li><li>Zürich</li></ul>
+            <button class="btn btn-red" style="width:100%;justify-content:center;margin-bottom:.5rem" onclick="go('ort-zuerich')">Region ansehen</button>
+            <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="openBooking('auto','zuerich')">Direkt buchen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="block why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Warum Fahrschule Z</div>
+        <h2>Mehr als nur Fahrstunden</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><h4>Flexible Termine</h4><p>Abend- und Samstagstermine, abgestimmt auf deinen Kalender.</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h4>Mehrsprachig</h4><p>Fahrlehrer unterrichten in mehreren Sprachen – keine Sprachbarrieren.</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg></div><h4>Seit 1995</h4><p>Erfahrung, die du in jeder Lektion spürst – hohe Erfolgsquote.</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div><h4>Schalt &amp; Automat</h4><p>Lerne im Fahrzeug deiner Wahl – moderne, gepflegte Autos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Transparente Preise</div>
+        <h2>Faire Pakete ohne Überraschungen</h2>
+        <p>Beispielpreise zur Orientierung. Dein Fahrlehrer berät dich individuell.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price">
+          <h3>Einzellektion</h3>
+          <div class="amt">CHF 49<small>/ 45 Min.</small></div>
+          <p style="color:var(--muted);font-size:.9rem">Flexibel buchen, ideal zum Auffrischen.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Schalt oder Automat</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Abholung am Bahnhof</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Keine Vertragsbindung</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="openBooking('auto')">Buchen</button>
+        </div>
+        <div class="price feature">
+          <div class="badge">Beliebt</div>
+          <h3>Schnupper-Paket</h3>
+          <div class="amt">Gratis<small>1. Lektion</small></div>
+          <p style="color:var(--muted);font-size:.9rem">Kennenlernen ohne Risiko – ideal zum Start.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 1. Schnupperlektion gratis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Persönliche Beratung</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Lernfahrausweis Kat. B nötig</li>
+          </ul>
+          <button class="btn btn-red" onclick="openBooking('auto')">Gratis sichern</button>
+        </div>
+        <div class="price">
+          <h3>Nothelferkurs</h3>
+          <div class="amt">CHF 99<small>inkl. Ausweis</small></div>
+          <p style="color:var(--muted);font-size:.9rem">CHF 68 Kurs + CHF 31 Nothelferausweis.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> ASTRA-anerkannt</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Viele Standorte &amp; Daten</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Wochenende oder Abend</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="openBooking('nothelfer')">Kurs buchen</button>
+        </div>
+        <div class="price">
+          <h3>VKU – Verkehrskunde</h3>
+          <div class="amt">CHF 159<small>inkl. Lernmittel</small></div>
+          <p style="color:var(--muted);font-size:.9rem">FS-Z Schüler: 129 Kurs + 30 Lernmittel. Übrige CHF 179.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Obligatorisch · 8 Lektionen (4×2)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Abends oder Fr+Sa</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Baden, Brugg, Schlieren, Zürich</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="openBooking('vku')">Kurs buchen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="block" style="background:var(--bg-soft)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Erfahrungen</div>
+        <h2>Das sagen unsere Fahrschüler</h2>
+        <p style="background:#fff7e6;border:1px solid #f5d98b;color:#8a6500;border-radius:10px;padding:.6rem .9rem;font-size:.9rem;margin-top:1rem">⚠️ Platzhalter – hier echte Google-Rezensionen einsetzen, sobald vorhanden.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi"><div class="stars">★★★★★</div><p style="color:var(--muted);font-style:italic">[Echte Google-Rezension hier einfügen – z. B. Originalzitat eines Fahrschülers.]</p><div class="who"><div class="av">??</div><div><b>Vorname N.</b><span>Ort</span></div></div></div>
+        <div class="testi"><div class="stars">★★★★★</div><p style="color:var(--muted);font-style:italic">[Echte Google-Rezension hier einfügen.]</p><div class="who"><div class="av">??</div><div><b>Vorname N.</b><span>Ort</span></div></div></div>
+        <div class="testi"><div class="stars">★★★★★</div><p style="color:var(--muted);font-style:italic">[Echte Google-Rezension hier einfügen.]</p><div class="who"><div class="av">??</div><div><b>Vorname N.</b><span>Ort</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Häufige Fragen</div>
+        <h2>Gut zu wissen</h2>
+      </div>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="ctaband">
+        <h2>Bereit für die erste Fahrstunde?</h2>
+        <p>Sichere dir jetzt deine gratis Schnupperlektion. Unverbindlich, in unter 2 Minuten gebucht.</p>
+        <button class="btn btn-lg" onclick="openBooking()">Termin buchen</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DETAIL VIEWS ============ -->
+<div id="detailContainer"></div>
+<!-- ============ STANDORT (SEO) VIEWS ============ -->
+<div id="orteContainer"></div>
+<!-- ============ KURS-STANDORT MUSTERSEITEN (SEO) ============ -->
+<div id="kursOrtContainer"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><div class="mark">Z</div><div>Fahrschule&nbsp;Z<small style="color:#8a93a6">Aargau · Zürich</small></div></div>
+        <p style="font-size:.92rem;max-width:26em">Seit 1995 deine Fahrschule für sichere, moderne und mehrsprachige Fahrausbildung im Kanton Aargau und Zürich.</p>
+        <div class="socials">
+          <a href="https://wa.me/41765063939" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.87 11.87 0 0 1-1.6-5.96C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.41 3.49 11.82 11.82 0 0 1 3.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.7-1.45L.06 24zM6.6 20.13l.36.22a9.86 9.86 0 0 0 5.03 1.38 9.88 9.88 0 0 0 9.88-9.88 9.88 9.88 0 0 0-16.86-6.99 9.82 9.82 0 0 0-2.9 6.99c0 1.86.52 3.67 1.5 5.24l.24.38-1 3.65 3.75-.99zM17.6 14.2c-.07-.12-.27-.2-.56-.34s-1.74-.86-2-.96-.46-.14-.65.14-.74.96-.91 1.16-.34.21-.63.07a8.1 8.1 0 0 1-2.39-1.47 9 9 0 0 1-1.65-2.06c-.17-.3 0-.45.13-.6s.3-.34.44-.51.2-.3.3-.5a.55.55 0 0 0-.02-.52c-.08-.14-.65-1.56-.89-2.14-.23-.56-.47-.48-.65-.49h-.55a1.06 1.06 0 0 0-.77.36 3.23 3.23 0 0 0-1 2.4 5.6 5.6 0 0 0 1.17 2.98c.14.2 2.03 3.1 4.92 4.35.69.3 1.22.47 1.64.6.69.22 1.31.19 1.81.12.55-.08 1.74-.71 1.98-1.4s.24-1.27.17-1.4z"/></svg></a>
+          <a href="https://www.instagram.com/fahrschule_z_2025/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Angebot</h5>
+        <a onclick="go('auto')">Auto-Fahrschule</a>
+        <a onclick="go('nothelfer')">Nothelferkurs</a>
+        <a onclick="go('vku')">VKU – Verkehrskunde</a>
+        <a onclick="go('motorrad')">Motorrad Grundkurs</a>
+        <a onclick="go('weiterbildung')">Weiterbildung / CZV</a>
+      </div>
+      <div>
+        <h5>Standorte</h5>
+        <a onclick="go('ort-baden')">Baden · Wettingen · Brugg</a>
+        <a onclick="go('ort-aarau')">Aarau · Lenzburg · Wohlen</a>
+        <a onclick="go('ort-zuerich')">Zürich · Dietikon · Schlieren</a>
+        <a onclick="go('home');scrollToId('angebote')">Alle Angebote</a>
+      </div>
+      <div>
+        <h5>Kontakt</h5>
+        <div class="foot-contact">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+41765063939">076 506 39 39</a></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mo–Fr 8:30–18:30 Uhr</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Ringstrasse 14, 5300 Turgi</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Kurslokal: Stadtturmstr. 8, 5400 Baden</div>
+        </div>
+        <button class="btn btn-red" style="margin-top:.4rem" onclick="openBooking()">Termin buchen</button>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Fahrschule Z · <a onclick="alert('Demo-Vorschau')">Impressum</a> · <a onclick="alert('Demo-Vorschau')">Datenschutz</a></div>
+      <div>Redesign-Vorschau · Demo ohne Datenspeicherung</div>
+    </div>
+  </div>
+</footer>
+
+<!-- floating mobile cta -->
+<div class="floatcta">
+  <a class="btn btn-ghost" href="tel:+41765063939">Anrufen</a>
+  <button class="btn btn-red" onclick="openBooking()">Termin buchen</button>
+</div>
+
+<!-- floating WhatsApp button -->
+<a class="wa-fab" href="https://wa.me/41765063939" target="_blank" rel="noopener" aria-label="Schreib uns auf WhatsApp" title="Schreib uns auf WhatsApp">
+  <span class="wa-pulse"></span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.06 24l1.69-6.16a11.87 11.87 0 0 1-1.6-5.96C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 0 1 8.41 3.49 11.82 11.82 0 0 1 3.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.7-1.45L.06 24zM6.6 20.13l.36.22a9.86 9.86 0 0 0 5.03 1.38 9.88 9.88 0 0 0 9.88-9.88 9.88 9.88 0 0 0-16.86-6.99 9.82 9.82 0 0 0-2.9 6.99c0 1.86.52 3.67 1.5 5.24l.24.38-1 3.65 3.75-.99zM17.6 14.2c-.07-.12-.27-.2-.56-.34s-1.74-.86-2-.96-.46-.14-.65.14-.74.96-.91 1.16-.34.21-.63.07a8.1 8.1 0 0 1-2.39-1.47 9 9 0 0 1-1.65-2.06c-.17-.3 0-.45.13-.6s.3-.34.44-.51.2-.3.3-.5a.55.55 0 0 0-.02-.52c-.08-.14-.65-1.56-.89-2.14-.23-.56-.47-.48-.65-.49h-.55a1.06 1.06 0 0 0-.77.36 3.23 3.23 0 0 0-1 2.4 5.6 5.6 0 0 0 1.17 2.98c.14.2 2.03 3.1 4.92 4.35.69.3 1.22.47 1.64.6.69.22 1.31.19 1.81.12.55-.08 1.74-.71 1.98-1.4s.24-1.27.17-1.4z"/></svg>
+</a>
+
+<!-- ============ BOOKING OVERLAY ============ -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3>Termin anfragen</h3>
+      <button class="close" onclick="closeBooking()" aria-label="Schliessen">✕</button>
+    </div>
+    <div class="progress" id="progress">
+      <div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+    </div>
+    <div class="steplabel" id="stepLabel"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="back" id="backBtn" onclick="prevStep()">← Zurück</button>
+      <button class="btn btn-red next" id="nextBtn" onclick="nextStep()">Weiter</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+// Kurs-Rhythmen pro Standort (früh definiert, da bei Detailseiten-Render gebraucht). w1=Wochentag 1. Kurstag, off=Tage bis 2. Kurstag.
+const RHY={
+  frsa:{w1:5,off:1,abbr:['Fr','Sa'],time:'1. Tag 18:00 – 21:00 Uhr, 2. Tag 09:00 – 17:00 Uhr'},
+  saso:{w1:6,off:1,abbr:['Sa','So'],time:'1. Tag 18:00 – 21:00 Uhr, 2. Tag 08:30 – 16:30 Uhr'},
+  frfr:{w1:5,off:7,abbr:['Fr','Fr'],time:'je 16:00 – 21:00 Uhr'},
+  vku_frsa:{w1:5,off:1,abbr:['Fr','Sa'],time:'1. Tag 18:00 – 22:00 Uhr, 2. Tag 09:00 – 13:00 Uhr'},
+  vku_modi:{w1:1,off:1,abbr:['Mo','Di'],time:'je 18:00 – 22:00 Uhr'},
+};
+const SERVICES = [
+  {id:'auto', tag:'Beliebt', title:'Auto-Fahrschule', icon:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>', desc:'Fahrstunden Schalt oder Automat ab CHF 49. Erste Schnupperlektion gratis.'},
+  {id:'nothelfer', tag:'Pflicht', title:'Nothelferkurs', icon:'<path d="M12 5v14M5 12h14"/>', desc:'ASTRA-anerkannt an vielen Standorten – Voraussetzung für den Lernfahrausweis.'},
+  {id:'vku', tag:'', title:'VKU – Verkehrskunde', icon:'<path d="M2 3h20v14H2z"/><path d="M8 21h8M12 17v4"/>', desc:'Verkehrskundeunterricht (4×2 Lektionen) in Baden, Brugg, Zürich & Schlieren.'},
+  {id:'motorrad', tag:'', title:'Motorrad Grundkurs', icon:'<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 17.5h-5l-3-4 4-1 3 3"/>', desc:'Grundkurse für Motorrad & Roller (Kat. A / A1) – Aargau und Zürich intensiv.'},
+  {id:'weiterbildung', tag:'', title:'Weiterbildung & CZV', icon:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 6 3 6 3s6-2 6-3v-5"/>', desc:'ASA-anerkannte CZV-Kurse und Fahrlehrer-Weiterbildung ab CHF 250.'},
+  {id:'theorie', tag:'Shop', title:'Theorie lernen', icon:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', desc:'App, USB, Bücher & Online-Theorie mit den offiziellen asa-Prüfungsfragen.'},
+];
+
+const REGIONS = [
+  {id:'baden', name:'Baden · Wettingen · Brugg', meet:['Bahnhof Baden','Bahnhof Wettingen','Bahnhof Brugg','Bahnhof Turgi','Abholung zu Hause']},
+  {id:'aarau', name:'Aarau · Lenzburg · Wohlen', meet:['Bahnhof Aarau','Bahnhof Lenzburg','Bremgarten','Wohlen','Nach Absprache']},
+  {id:'zuerich', name:'Zürich · Dietikon · Schlieren', meet:['Bahnhof Dietikon','Schlieren','Altstetten','Zürich Stadelhofen','Nach Absprache']},
+];
+
+const DETAILS = {
+  auto:{
+    title:'Auto-Fahrschule in Aargau & Zürich',
+    lead:'Lerne Autofahren bei geduldigen, mehrsprachigen Fahrlehrern – Schaltgetriebe oder Automatik, mit gratis erster Schnupperlektion.',
+    price:'ab CHF 49', priceSub:'/ Lektion (45 Min.)',
+    perks:['1. Schnupperlektion gratis','Schalt- oder Automatik-Fahrzeug','Abholung am Bahnhof oder zu Hause','Flexible Abend- & Samstagstermine'],
+    body:`<h2>Strukturierte Ausbildung bis zur Prüfung</h2>
+      <p>Unsere Fahrausbildung folgt einem klaren, praxisorientierten Plan – egal ob du dich für Schaltgetriebe oder Automatik entscheidest.</p>
+      <ul><li><b>Vorschulung:</b> Grundlagen der sicheren Fahrzeugführung, Sicherheitsregeln und Bedienung.</li>
+      <li><b>Grundschulung:</b> Typische Verkehrssituationen, Abstand halten, richtiges Bremsen, Kurvenführung.</li>
+      <li><b>Manöver:</b> Lenken, Rückwärtsfahren, Einparken und Hindernisse sicher bewältigen.</li>
+      <li><b>Hauptschulung:</b> Komplexe Situationen, Spurhaltung und Entscheidungen unter Druck.</li>
+      <li><b>Perfektion & Vorprüfung:</b> Feinschliff, Reaktionszeit und Stressbewältigung bis zur Prüfungsreife.</li></ul>
+      <h2>Kennenlern-Angebot</h2>
+      <p>Doppelstunde in Baden inklusive einer kostenlosen ersten Schnupper-Fahrstunde (mit Lernfahrausweis Kat. B im festgelegten Gebiet). Die erste Lektion ist pro Person kostenlos.</p>`
+  },
+  nothelfer:{
+    title:'Nothelferkurs für Führerscheinerwerbende',
+    lead:'Offizieller, vom ASTRA anerkannter Nothelferkurs zum günstigen Preis – an vielen Standorten in der ganzen Deutschschweiz.',
+    price:'CHF 99', priceSub:'inkl. Nothelferausweis',
+    perks:['CHF 68 Kurs + CHF 31 Nothelferausweis','ASTRA-anerkanntes Zertifikat','Standorte: AG, ZH, SG, LU, SZ, GL, SH, SO','Wochenende oder unter der Woche'],
+    body:`<h2>Pflichtkurs vor dem Lernfahrausweis</h2>
+      <p>Der Nothelferkurs ist Voraussetzung, um den Lernfahrausweis zu beantragen. Das Zertifikat ist 6 Jahre gültig.</p>
+      <h2>Standorte</h2>
+      <p>Regelmässige Durchführung in Aarau, Baden, Brugg, Bülach, Glarus, Kaltbrunn, Lachen SZ, Luzern, Pfäffikon, Schaffhausen, Schlieren, Solothurn, Wil SG sowie Zürich (Altstetten, Oerlikon, Stadelhofen).</p>
+      <h2>Termine</h2>
+      <p>Durchführung am Fr+Sa, Sa+So sowie unter der Woche – passend zu deinem Kalender.</p>`
+  },
+  vku:{
+    title:'Verkehrskundeunterricht (VKU)',
+    lead:'Der obligatorische VKU – 4×2 Lektionen – in Baden, Brugg, Zürich Stadelhofen und Schlieren zum günstigen Preis.',
+    price:'CHF 159', priceSub:'für Fahrschule-Z Schüler',
+    perks:['Fahrschule-Z Schüler: CHF 159 (129 Kurs + 30 Lernmittel)','Übrige: CHF 179 (149 Kurs + 30 Lernmittel)','Abend- oder Fr+Sa-Variante','Standorte Aargau & Zürich'],
+    body:`<h2>Pflicht auf dem Weg zum Führerschein</h2>
+      <p>Der Verkehrskundeunterricht vermittelt dir das richtige Verhalten und die Gefahrenwahrnehmung im Strassenverkehr. Er umfasst 8 Lektionen (4×2).</p>
+      <h2>Preise</h2>
+      <ul><li><b>Fahrschule-Z Schüler:</b> CHF 159 (CHF 129 Kurs + CHF 30 Lernmittel)</li><li><b>Übrige Teilnehmende:</b> CHF 179 (CHF 149 Kurs + CHF 30 Lernmittel)</li></ul>
+      <h2>Varianten</h2>
+      <ul><li>2× am Abend (jeweils 4 Lektionen)</li><li>Fr Abend + Sa Morgen (2×4 Lektionen)</li></ul>
+      <h2>Standorte</h2>
+      <p>Baden, Brugg, Zürich (Nähe Bahnhof Stadelhofen) und Schlieren ZH.</p>`
+  },
+  motorrad:{
+    title:'Motorrad- & Rollergrundkurs',
+    lead:'Grundkurse für Motorrad und Roller (Kat. A / A1) – als Intensivkurs in Zürich oder im Aargau.',
+    price:'auf Anfrage', priceSub:'',
+    perks:['Kategorien A und A1','Intensivkurse Zürich & Aargau','Erfahrene Motorrad-Instruktoren','Mehrere Standorte'],
+    body:`<h2>Intensivkurse Zürich</h2>
+      <p>Bertschikon/Gossau ZH, Escherwyss, Kilchberg-Rüschlikon, Meilen, Oerlikon-Seebach, Volketswil, Wettswil am Albis, Winterthur-City und Schlieren ZH.</p>
+      <h2>Intensivkurse Aargau</h2>
+      <p>Birr, Muri AG, Wettingen, Wislikofen und Umgebung.</p>
+      <h2>Dein Weg zum Motorrad-Führerschein</h2>
+      <p>Wir begleiten dich vom Grundkurs bis zur praktischen Prüfung – sicher und mit viel Praxis.</p>`
+  },
+  weiterbildung:{
+    title:'Weiterbildung & CZV-Kurse',
+    lead:'Vom asa anerkannte Kurse im Kanton Zürich – CZV für Berufschauffeure und Fahrlehrer-Weiterbildung.',
+    price:'ab CHF 250', priceSub:'/ Kurstag',
+    perks:['asa-anerkannt','CZV für Berufschauffeure','Fahrlehrer-Weiterbildung Auto & Motorrad','Kanton Zürich'],
+    body:`<h2>CZV-Kurse</h2>
+      <p>Obligatorische Weiterbildung für Berufschauffeure (Kategorien C/D) – praxisnah und anerkannt.</p>
+      <h2>Fahrlehrer-Weiterbildung</h2>
+      <p>Weiterbildungskurse für Fahrlehrer Auto (Kat. B) und Motorrad (A/A1), vom asa anerkannt.</p>`
+  },
+  theorie:{
+    title:'Theorie lernen – Theorie-Shop',
+    lead:'Bereite dich optimal auf die Theorieprüfung vor: App, USB-Stick, Bücher und Online-Theorie mit den offiziellen asa-Prüfungsfragen.',
+    price:'im Shop', priceSub:'',
+    perks:['Offizielle asa-Prüfungsfragen','App, USB & Online','Für Auto, Motorrad & mehr','Selbststudium daheim'],
+    body:`<h2>Lehrmittel für jede Lernform</h2>
+      <p>In unserem Theorie-Shop findest du verschiedene Lehrmittel für die Vorbereitung auf die theoretische Prüfung beim Strassenverkehrsamt – für das Selbststudium daheim oder unterwegs. Alle Produkte beinhalten die offiziellen und aktuellen Prüfungsfragen der asa.</p>
+      <h2>Kategorien</h2>
+      <div class="shop-cats"><span class="on">Auto (Kat. B)</span><span>Motorrad</span><span>LKW</span><span>Bus / Car</span><span>C1 &amp; D1</span><span>Taxi</span><span>Mofa</span><span>Traktor</span><span>CZV</span></div>
+      <h2>Theorieprüfung Auto – Lernmittel</h2>
+      <p style="background:#fff7e6;border:1px solid #f5d98b;color:#8a6500;border-radius:10px;padding:.6rem .9rem;font-size:.88rem">⚠️ Platzhalter-Produkte – echte Artikel, Preise &amp; Links aus fahrschule-shop.ch einsetzen.</p>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="ph">ONLINE<br>+ APP</div><div><b>theorie24</b><div class="typ">Online-Theorie &amp; App · Kat. B</div><span class="pp">CHF XX.–</span><div class="btn-mini">In den Warenkorb</div></div></div>
+        <div class="shop-item"><div class="ph">BUCH</div><div><b>Basis-Theoriebuch Auto</b><div class="typ">Lehrbuch mit allen Prüfungsthemen</div><span class="pp">CHF XX.–</span><div class="btn-mini">In den Warenkorb</div></div></div>
+        <div class="shop-item"><div class="ph">USB</div><div><b>Theorie USB-Stick Auto</b><div class="typ">Prüfungsfragen offline lernen</div><span class="pp">CHF XX.–</span><div class="btn-mini">In den Warenkorb</div></div></div>
+        <div class="shop-item"><div class="ph">APP</div><div><b>Fragen-App Auto</b><div class="typ">Offizielle asa-Fragen fürs Handy</div><span class="pp">CHF XX.–</span><div class="btn-mini">In den Warenkorb</div></div></div>
+        <div class="shop-item"><div class="ph">SET</div><div><b>Komplett-Paket Auto</b><div class="typ">Buch + App + Online kombiniert</div><span class="pp">CHF XX.–</span><div class="btn-mini">In den Warenkorb</div></div></div>
+        <div class="shop-item"><div class="ph">PLATZ-<br>HALTER</div><div><b>Weiteres Produkt</b><div class="typ">Beschreibung einfügen</div><span class="pp">CHF XX.–</span><div class="btn-mini">In den Warenkorb</div></div></div>
+      </div>
+      <p style="font-size:.9rem;color:var(--muted)">Zum vollständigen Sortiment: <a href="https://www.fahrschule-shop.ch/" style="color:var(--red);font-weight:700">fahrschule-shop.ch →</a></p>`
+  },
+};
+
+const FAQS = [
+  {q:'Was kostet eine Fahrstunde?', a:'Eine Lektion (45 Min.) startet ab CHF 49. Die erste Schnupperlektion ist gratis. Dein Fahrlehrer berät dich zu Paketen und dem individuellen Bedarf.'},
+  {q:'Brauche ich zuerst den Nothelferkurs?', a:'Ja. Der ASTRA-anerkannte Nothelferkurs ist Voraussetzung, um den Lernfahrausweis zu beantragen. Anschliessend folgen Theorieprüfung, VKU und die praktischen Fahrstunden.'},
+  {q:'Schaltgetriebe oder Automatik?', a:'Beides ist möglich. Bei Automatik ist die Prüfung etwas einfacher, der Ausweis gilt heute auch für Schaltfahrzeuge. Wir beraten dich gern, was für dich passt.'},
+  {q:'Wo werde ich abgeholt?', a:'Treffpunkte sind die Bahnhöfe Baden, Wettingen, Brugg, Turgi sowie weitere Orte in deiner Region. Abholung zu Hause ist nach Absprache möglich.'},
+  {q:'In welchen Sprachen wird unterrichtet?', a:'Unsere Fahrlehrer unterrichten mehrsprachig, damit Sprachbarrieren kein Hindernis sind. Gib deine Wunschsprache einfach bei der Terminanfrage an.'},
+  {q:'Ist die Online-Terminanfrage verbindlich?', a:'Nein. Du sendest eine unverbindliche Anfrage; dein Fahrlehrer bestätigt den genauen Termin anschliessend telefonisch oder per Nachricht.'},
+];
+
+/* ============ RENDER HOME ============ */
+function svgWrap(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';}
+
+document.getElementById('servicesGrid').innerHTML = SERVICES.map(s=>`
+  <div class="card${s.id==='auto'?' card-feature':''}" onclick="go('${s.id}')">
+    ${s.tag?`<span class="tag">${s.tag}</span>`:''}
+    <div class="ic">${svgWrap(s.icon)}</div>
+    <h3>${s.title}</h3>
+    <p>${s.desc}</p>
+    <span class="more">Mehr erfahren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:15px;height:15px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>`).join('');
+
+document.getElementById('faq').innerHTML = FAQS.map((f,i)=>`
+  <div class="qa">
+    <button onclick="toggleFaq(${i})">${f.q}
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="ans"><p>${f.a}</p></div>
+  </div>`).join('');
+
+function toggleFaq(i){document.querySelectorAll('#faq .qa')[i].classList.toggle('open');}
+
+/* ============ STANDORT-DATEN NOTHELFER / VKU (echt, von Original-Seiten) ============ */
+const NHK_ORTE=[
+  {o:'Aarau',kt:'AG',ad:'Freihofweg 2, 5000 Aarau',ti:'Sa+So · 1. Tag 18–21, 2. Tag 8:30–16:30 · Fr. 98 (67+31)',page:'nhk-aarau',rhy:'saso'},
+  {o:'Baden',kt:'AG',ad:'Stadtturmstr. 8, 5400 Baden',ti:'1. Tag 18–21, 2. Tag 9–17 Uhr'},
+  {o:'Brugg',kt:'AG',ad:'Stadtturmstr. 8, 5400 Baden (Kursort)',ti:'1. Tag 18–21, 2. Tag 9–17 Uhr'},
+  {o:'Bülach',kt:'ZH',ad:'Kantonsschulstrasse 23, 8180 Bülach (Zi. 114)',ti:'2× Freitag 16–21 Uhr · 8 Min. ab Bahnhof',rhy:'frfr'},
+  {o:'Glarus-Ziegelbrücke',kt:'GL',ad:'Berufsschulareal 1, 8866 Ziegelbrücke',ti:'Fr+Sa · 7 Min. ab Bahnhof'},
+  {o:'Kaltbrunn',kt:'SG',ad:'Obermühlestrasse 7, 8722 Kaltbrunn',ti:'Fr+Sa · beim Bahnhof'},
+  {o:'Lachen SZ',kt:'SZ',ad:'Herrengasse 17, 8853 Lachen SZ',ti:'Fr+Sa · 3–4 Min. ab Bahnhof'},
+  {o:'Luzern',kt:'LU',ad:'Kasimir-Pfyffer-Strasse 2, 6003 Luzern',ti:'Fr+Sa · 10 Min. ab Bahnhof'},
+  {o:'Pfäffikon ZH',kt:'ZH',ad:'Schanzweg 8, 8330 Pfäffikon ZH',ti:'Fr+Sa'},
+  {o:'Schaffhausen',kt:'SH',ad:'Zur Stahlgiesserei 6, 8200 Schaffhausen',ti:'Fr+Sa · 10 Min. ab Bahnhof (teils BBZ Hintersteig 12)'},
+  {o:'Schlieren',kt:'ZH',ad:'Brandstrasse 24, 8952 Schlieren',ti:'Fr+Sa · 1. Tag 18–21, 2. Tag 9–17'},
+  {o:'Solothurn',kt:'SO',ad:'Rötistrasse 6, 4500 Solothurn',ti:'Kursdaten & Zeiten siehe Anmeldung'},
+  {o:'Wil SG',kt:'SG',ad:'Obere Bahnhofstrasse 49, 9500 Wil SG',ti:'Fr+Sa oder Sa+So · Bahnhofsnähe'},
+  {o:'Zürich-Altstetten',kt:'ZH',ad:'Baslerstrasse 145, 8048 Zürich',ti:'1. Tag 18–21, 2. Tag 9–17 · 3 Min. ab Bahnhof'},
+  {o:'Zürich-Oerlikon',kt:'ZH',ad:'Wattstrasse 3, 8050 Zürich-Oerlikon',ti:'Kursdaten & Zeiten siehe Anmeldung'},
+  {o:'Zürich-Stadelhofen',kt:'ZH',ad:'Kreuzbühlstrasse 16, 8008 Zürich (bzw. Waldmannstrasse 9)',ti:'Fr+Sa oder Sa+So · 5 Min. ab Bhf. Stadelhofen'},
+];
+const VKU_ORTE=[
+  {o:'Baden',kt:'AG',ad:'Stadtturmstr. 8, 5400 Baden (Minerva, am Bahnhof)',ti:'Mo+Di 18–22 · oder Fr 18–22 + Sa 9–13',page:'vku-baden',rhy:'vku_modi'},
+  {o:'Brugg',kt:'AG',ad:'Stadtturmstr. 8, 5400 Baden (Kursort gem. Website)',ti:'Mo+Di · oder Fr+Sa',rhy:'vku_modi'},
+  {o:'Schlieren ZH',kt:'ZH',ad:'Brandstrasse 24, 8952 Schlieren',ti:'2× abends · oder Fr 18–22 + Sa 8–12',rhy:'vku_frsa'},
+  {o:'Zürich Stadelhofen',kt:'ZH',ad:'Kreuzbühlstrasse 16, 8008 Zürich',ti:'2× abends 18–22 · 5 Min. ab Bhf. Stadelhofen',rhy:'vku_modi'},
+];
+function maps(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
+function ortCards(list,svc){
+  return `<div class="ort-list">`+list.map(s=>{
+    const sess=upcomingCourseSessions(s.rhy||defaultRhy(svc),1)[0];
+    const oEsc=s.o.replace(/'/g,"\\'");
+    return `
+    <div class="ort-card">
+      <div class="on"><span class="kt">${s.kt}</span> ${s.o}</div>
+      <div class="ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;color:var(--red);vertical-align:-2px;margin-right:3px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${s.ad}</div>
+      <div class="nextdate">
+        <span class="ndl">Nächster Kurs</span>
+        <div class="nd-date">${sess.label}</div>
+        <div class="nd-time">${sess.time}</div>
+        <b class="${sess.plaetze<=2?'low':'ok'}">${sess.plaetze<=2?'⚠ nur noch '+platz(sess.plaetze):'✓ '+platz(sess.plaetze)+' frei'}</b>
+      </div>
+      <div class="lks">
+        ${s.page?`<a onclick="go('${s.page}')">Standortseite →</a>`:''}
+        <a onclick="window.open('${maps(s.ad+', Schweiz')}','_blank')">Karte</a>
+        <a class="bk" onclick="openBooking('${svc}',null,'${oEsc}')">Termin buchen</a>
+      </div>
+    </div>`;}).join('')+`</div>`;
+}
+// Schematische Schweizkarte – Grenz-Ankerpunkte (lon,lat) + Standort-Pins
+const CH_BORDER=[[7.59,47.59],[8.63,47.81],[9.18,47.66],[9.65,47.42],[9.55,47.06],[10.49,46.87],[10.10,46.43],[9.45,46.25],[9.02,45.82],[8.10,46.10],[7.70,45.95],[7.05,45.87],[5.96,46.13],[6.43,46.77],[6.95,47.29],[7.00,47.50]];
+const NHK_PINS=[
+  {o:'Solothurn',lon:7.53,lat:47.21},
+  {o:'Aarau',lon:8.04,lat:47.39},
+  {o:'Brugg',lon:8.21,lat:47.48},
+  {o:'Baden',lon:8.31,lat:47.47},
+  {o:'Bülach',lon:8.54,lat:47.52},
+  {o:'Schaffhausen',lon:8.63,lat:47.70},
+  {o:'Schlieren',lon:8.45,lat:47.40},
+  {o:'Zürich',lon:8.57,lat:47.37,cluster:['Zürich-Altstetten','Zürich-Oerlikon','Zürich-Stadelhofen']},
+  {o:'Pfäffikon ZH',lon:8.78,lat:47.34},
+  {o:'Lachen SZ',lon:8.85,lat:47.19},
+  {o:'Luzern',lon:8.31,lat:47.05},
+  {o:'Wil SG',lon:9.05,lat:47.46},
+  {o:'Kaltbrunn',lon:9.03,lat:47.21},
+  {o:'Glarus-Ziegelbrücke',lon:9.06,lat:47.13},
+];
+function projectCH(lon,lat){const lon0=5.9,latTop=47.85,kx=0.684,K=111,scale=2.42,ox=26,oy=14;return {x:ox+(lon-lon0)*K*kx*scale,y:oy+(latTop-lat)*K*scale};}
+function pinClick(p){return p.cluster?"openBooking('nothelfer')":"openBooking('nothelfer',null,'"+p.o.replace(/'/g,"\\'")+"')";}
+function pinLabel(p){return p.cluster?p.o+' · '+p.cluster.length+' Standorte':p.o;}
+// Fallback: schematische Silhouette, falls die Geo-Karte nicht lädt
+function schematicCHMapInner(){
+  const path=CH_BORDER.map((p,i)=>{const q=projectCH(p[0],p[1]);return (i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);}).join(' ')+' Z';
+  const pins=NHK_PINS.map(p=>{
+    const q=projectCH(p.lon,p.lat);const x=q.x.toFixed(1),y=q.y.toFixed(1);
+    return `<g class="ch-pin" data-label="${pinLabel(p)}" onclick="${pinClick(p)}"><circle class="halo" cx="${x}" cy="${y}" r="12"/><circle class="dot" cx="${x}" cy="${y}" r="6.5"/>`
+      +(p.cluster?`<text class="cnt" x="${x}" y="${(q.y+3).toFixed(1)}">${p.cluster.length}</text>`:'')+`</g>`;
+  }).join('');
+  return `<svg viewBox="0 0 900 580" role="img" aria-label="Nothelfer-Standorte Schweiz (schematisch)"><path class="ch-silhouette" d="${path}"/>${pins}</svg>`
+    +`<div class="ch-hint">Über einen Punkt fahren für den Standort · Klick zum Buchen</div>`;
+}
+// Echte Geo-Karte mit Kantonen (D3 + Topojson), Marker exakt projiziert
+async function initCHMap(){
+  const box=document.getElementById('chMapBox'); if(!box||box.dataset.init) return; box.dataset.init='1';
+  const urls=['https://cdn.jsdelivr.net/gh/deldersveld/topojson@master/countries/switzerland/switzerland-cantons.json',
+              'https://raw.githubusercontent.com/deldersveld/topojson/master/countries/switzerland/switzerland-cantons.json'];
+  try{
+    if(typeof d3==='undefined'||typeof topojson==='undefined') throw new Error('libs');
+    let topo=null;
+    for(const u of urls){try{topo=await d3.json(u); if(topo&&topo.objects) break;}catch(e){}}
+    if(!topo||!topo.objects) throw new Error('data');
+    const okey=Object.keys(topo.objects)[0];
+    const fc=topojson.feature(topo,topo.objects[okey]);
+    const W=960,H=620, proj=d3.geoMercator().fitExtent([[14,10],[W-14,H-10]],fc), gp=d3.geoPath(proj);
+    const cantons=fc.features.map(f=>`<path class="canton" d="${gp(f)}"/>`).join('');
+    const pins=NHK_PINS.map(p=>{
+      const xy=proj([p.lon,p.lat]); if(!xy) return '';
+      const x=xy[0].toFixed(1), y=xy[1].toFixed(1), yt=(xy[1]-23).toFixed(1);
+      return `<g class="ch-pin" data-label="${pinLabel(p)}" onclick="${pinClick(p)}">`
+        +`<path class="pin" transform="translate(${x},${y})" d="M0 0 C-7 -13 -11 -17 -11 -23 a11 11 0 1 1 22 0 C11 -17 7 -13 0 0 Z"/>`
+        +`<circle class="pindot" cx="${x}" cy="${yt}" r="4.4"/>`
+        +(p.cluster?`<text class="pincnt" x="${x}" y="${(xy[1]-19.5).toFixed(1)}">${p.cluster.length}</text>`:'')+`</g>`;
+    }).join('');
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Nothelfer-Standorte Schweiz"><g class="cantons">${cantons}</g>${pins}</svg>`
+      +`<div class="ch-hint">Über einen Punkt fahren für den Standort · Klick zum Buchen</div>`;
+  }catch(e){
+    box.innerHTML=schematicCHMapInner();
+  }
+  attachPinTips(box);
+}
+function attachPinTips(box){
+  let tip=document.getElementById('chTip');
+  if(!tip){tip=document.createElement('div');tip.id='chTip';tip.className='ch-tip';document.body.appendChild(tip);}
+  box.querySelectorAll('.ch-pin').forEach(g=>{
+    g.addEventListener('mouseenter',()=>{tip.textContent=g.getAttribute('data-label');tip.classList.add('show');});
+    g.addEventListener('mousemove',ev=>{tip.style.left=(ev.clientX+14)+'px';tip.style.top=ev.clientY+'px';});
+    g.addEventListener('mouseleave',()=>tip.classList.remove('show'));
+  });
+}
+DETAILS.nothelfer.body = `<h2 style="margin-top:0">Nothelferkurse in der ganzen Deutschschweiz</h2>
+  <p>16 Standorte in 8 Kantonen – fahre über einen Punkt für den Standort, klick zum Buchen.</p>
+  <div class="ch-map" id="chMapBox"><div class="ch-loading">Karte wird geladen …</div></div>
+  <h2>Standorte &amp; nächste Termine</h2>
+  <p>Jede Karte zeigt Adresse, Kurszeiten und den nächsten freien Termin. Preis durchgehend Fr. 99 (Fr. 68 Kurs + Fr. 31 ASTRA-Ausweis); Aarau Fr. 98.</p>
+  ${ortCards(NHK_ORTE,'nothelfer')}` + DETAILS.nothelfer.body;
+DETAILS.vku.body = `<h2 style="margin-top:0">Standorte &amp; nächste Termine</h2>
+  <p>Der VKU (8 Lektionen) findet an diesen 4 Standorten statt – mit Adresse, Kurszeiten und nächstem freien Termin.</p>
+  ${ortCards(VKU_ORTE,'vku')}` + DETAILS.vku.body;
+
+/* ============ DETAIL VIEWS ============ */
+document.getElementById('detailContainer').innerHTML = Object.keys(DETAILS).map(k=>{
+  const d=DETAILS[k];
+  return `<div class="detail" id="view-${k}">
+    <div class="detail-hero"><div class="wrap">
+      <div class="crumb"><a onclick="go('home')">Start</a> › ${d.title.split(' ')[0]}</div>
+      <h1>${d.title}</h1>
+      <p>${d.lead}</p>
+      <button class="btn btn-red btn-lg" onclick="openBooking('${k}')">Jetzt Termin buchen</button>
+    </div></div>
+    <div class="detail-body"><div class="wrap detail-cols">
+      <div class="prose">${d.body}</div>
+      <div class="aside">
+        <h3>${d.title.split(' ')[0]} buchen</h3>
+        <div class="price-line">${d.price}<small> ${d.priceSub}</small></div>
+        <ul>${d.perks.map(p=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> ${p}</li>`).join('')}</ul>
+        <button class="btn btn-red" onclick="openBooking('${k}')">Termin anfragen</button>
+        <a class="btn btn-ghost" href="tel:+41765063939" style="width:100%;justify-content:center;margin-top:.5rem">076 506 39 39</a>
+      </div>
+    </div></div>
+  </div>`;
+}).join('');
+
+/* ============ STANDORT-SEITEN (SEO) ============ */
+const ORTE={
+  'ort-baden':{
+    region:'baden',
+    h1:'Fahrschule Baden, Wettingen, Brugg & Umgebung',
+    lead:'Auto-Fahrstunden mit Schaltgetriebe oder Automat in Baden, Wettingen, Brugg, Turgi und Umgebung. Erste Schnupperlektion gratis, ab Fr. 49 pro Lektion.',
+    intro:'Du suchst einen Fahrlehrer in Baden, Wettingen oder Brugg? Die Fahrschule Z ist seit 1995 in der Region unterwegs. Unsere staatlich geprüften, mehrsprachigen Fahrlehrer holen dich am Bahnhof Baden, Wettingen, Brugg oder Turgi ab – oder nach Absprache zu Hause. Schaltgetriebe oder Automatik, ganz wie du möchtest.',
+    treff:['Bahnhof Baden','Bahnhof Wettingen','Bahnhof Brugg','Bahnhof Turgi','Abholung zu Hause'],
+    lehrer:[
+      {name:'Radu',since:2007,langs:'CH-Dütsch, Deutsch, Englisch, Französisch, Italienisch',car:'VW Golf VIII (geschaltet) · VW Polo VIII (Automat)',price:'ab Fr. 59'},
+      {name:'Matthias',since:1999,langs:'CH-Dütsch, Deutsch',car:'Audi A3 Sportback Quattro (Automat)',price:'ab Fr. 59'},
+      {name:'Toni',since:1995,langs:'CH-Dütsch, Deutsch, Italienisch, etwas Spanisch',car:'VW Golf VIII (Automat & geschaltet)',price:'ab Fr. 58'},
+      {name:'Hasan',since:2023,langs:'CH-Dütsch, Deutsch, Englisch',car:'BMW M135i xDrive (Automat)',price:'ab Fr. 59',badge:'eidg. Fachausweis'},
+      {name:'Marc',since:2005,langs:'CH-Dütsch, Deutsch, Englisch',car:'Alfa Romeo Giulietta (geschaltet) · Jeep Compass (Automat)',price:'ab Fr. 75'},
+      {name:'Antonio',since:1995,langs:'CH-Dütsch, Deutsch, Italienisch, etwas Spanisch',car:'VW Golf (geschaltet) · VW Golf VIII (Automat)',price:'ab Fr. 49'},
+    ],
+    gebiet:['Baden','Wettingen','Neuenhof','Würenlos','Spreitenbach','Nussbaumen','Untersiggenthal','Obersiggenthal','Gebenstorf','Turgi','Ennetbaden','Freienwil','Ehrendingen','Birmenstorf','Dättwil','Fislisbach','Mellingen','Niederrohrdorf','Oberrohrdorf','Brugg','Windisch','Hausen','Birr','Lupfig','Mägenwil','Brunegg','Othmarsingen','Möriken-Wildegg','Schinznach','Villnachern','Riniken','Umiken','Remigen','Bözberg','Zurzach','Döttingen','Klingnau','Lengnau','Endingen','Koblenz']
+  },
+  'ort-aarau':{
+    region:'aarau',
+    h1:'Fahrschule Aarau, Lenzburg, Bremgarten & Wohlen',
+    lead:'Auto-Fahrstunden geschaltet oder Automat in Aarau, Lenzburg, Bremgarten, Wohlen und Umgebung. 1. Schnupperlektion gratis, ab Fr. 59 pro Lektion.',
+    intro:'Fahren lernen rund um Aarau und Lenzburg: Die Fahrschule Z bringt dich mit erfahrenen, mehrsprachigen Fahrlehrern sicher zur Prüfung. Ob im Wynental, im Seetal oder im Bezirk Bremgarten – wir richten uns flexibel nach deinem Terminkalender, inklusive Abend- und Samstagsterminen.',
+    treff:['Bahnhof Aarau','Bahnhof Lenzburg','Bremgarten','Wohlen','Abholung nach Absprache'],
+    lehrer:[
+      {name:'Radu',since:2007,langs:'CH-Dütsch, Deutsch, Englisch, Französisch, Italienisch',car:'VW Golf VIII (geschaltet) · VW Polo VIII (Automat)',price:'ab Fr. 59'},
+      {name:'Matthias',since:1999,langs:'CH-Dütsch, Deutsch',car:'Audi A3 Sportback Quattro (Automat) · VW Polo',price:'ab Fr. 59'},
+    ],
+    gebiet:['Aarau','Buchs AG','Rohr','Suhr','Unterentfelden','Oberentfelden','Gränichen','Muhen','Hirschthal','Erlinsbach','Küttigen','Biberstein','Densbüren','Lenzburg','Seon','Seengen','Niederlenz','Möriken-Wildegg','Othmarsingen','Brunegg','Rupperswil','Holderbank','Schafisheim','Staufen','Hunzenschwil','Ammerswil','Egliswil','Hendschiken','Meisterschwanden','Fahrwangen','Boniswil','Hallwil','Bremgarten','Wohlen','Villmergen','Büttikon','Zufikon','Berikon','Widen','Rudolfstetten','Niederwil','Dottikon','Hägglingen','Tägerig']
+  },
+  'ort-zuerich':{
+    region:'zuerich',
+    h1:'Fahrschule Zürich, Dietikon, Altstetten & Schlieren',
+    lead:'Auto-Fahrstunden geschaltet oder Automat in Zürich, Dietikon, Altstetten, Schlieren und im ganzen Limmattal. 1. Schnupperlektion gratis, ab Fr. 49.',
+    intro:'Fahrschule in der Stadt Zürich und im Limmattal: Unsere Fahrlehrer kennen den dichten Stadtverkehr und holen dich an gut erreichbaren Treffpunkten wie Zürich HB, Oerlikon oder Dietikon ab. Mehrsprachig, geduldig und mit modernen Fahrzeugen – auch Taxi- (BPT121) und Anhänger-Ausbildung (Kat. BE) möglich.',
+    treff:['Zürich HB','Bahnhof Oerlikon','Bahnhof Dietikon','Schlieren','Abholung nach Absprache'],
+    lehrer:[
+      {name:'Radu',since:2007,langs:'CH-Dütsch, Deutsch, Englisch, Französisch, Italienisch',car:'VW Golf VIII (geschaltet) · VW Polo VIII (Automat)',price:'ab Fr. 59'},
+      {name:'Hasan',since:2023,langs:'CH-Dütsch, Deutsch, Englisch',car:'BMW M135i xDrive (Automat) · Taxi BPT121 · Anhänger BE',price:'ab Fr. 59',badge:'eidg. Fachausweis'},
+    ],
+    gebiet:['Zürich HB','Altstetten','Oerlikon','Wiedikon','Seebach','Affoltern','Enge','Höngg','Albisrieden','Wipkingen','Wollishofen','Schwamendingen','Dietikon','Schlieren','Urdorf','Birmensdorf','Uitikon','Weiningen','Geroldswil','Oetwil a.d.L.','Unterengstringen','Oberengstringen','Regensdorf','Opfikon','Wallisellen','Dübendorf','Dietlikon','Kloten','Bülach','Dielsdorf','Niederhasli','Buchs ZH','Adliswil','Kilchberg']
+  }
+};
+const ORT_FAQ = `Die Schnupperlektion ist mit gültigem Lernfahrausweis Kat. B möglich. Genaue Preise, Abo-Pakete und freie Termine bespricht dein Fahrlehrer direkt mit dir.`;
+
+document.getElementById('orteContainer').innerHTML = Object.keys(ORTE).map(k=>{
+  const o=ORTE[k];
+  return `<div class="detail" id="view-${k}">
+    <div class="detail-hero"><div class="wrap">
+      <div class="crumb"><a onclick="go('home')">Start</a> › <a onclick="go('home');scrollToId('regionen')">Standorte</a> › ${o.h1.split(' ')[1]||''}</div>
+      <h1>${o.h1}</h1>
+      <p>${o.lead}</p>
+      <button class="btn btn-red btn-lg" onclick="openBooking('auto','${o.region}')">Termin in dieser Region buchen</button>
+    </div></div>
+    <div class="detail-body"><div class="wrap detail-cols">
+      <div class="prose">
+        <p>${o.intro}</p>
+        <h2>Treffpunkte für Fahrstunden</h2>
+        <ul class="treff-list">${o.treff.map(t=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${t}</li>`).join('')}</ul>
+        <h2>Deine Fahrlehrer in dieser Region</h2>
+        <div class="lehrer-grid">${o.lehrer.map(l=>`
+          <div class="lehrer">
+            <div class="lh"><div class="lav">${l.name[0]}</div><div><b>${l.name}</b><span>Fahrlehrer seit ${l.since}${l.badge?' · '+l.badge:''}</span></div></div>
+            <div class="meta"><b>Sprachen:</b> ${l.langs}</div>
+            <div class="meta"><b>Fahrzeug:</b> ${l.car}</div>
+            <span class="pr">${l.price} / Lektion</span>
+          </div>`).join('')}</div>
+        <h2>Fahrgebiet – Orte in deiner Nähe</h2>
+        <p style="margin-bottom:.3rem">Wir bilden unter anderem in folgenden Gemeinden aus:</p>
+        <div class="gebiet">${o.gebiet.map(g=>`<span>${g}</span>`).join('')}</div>
+        <p style="font-size:.9rem;color:var(--muted)">${ORT_FAQ}</p>
+      </div>
+      <div class="aside">
+        <h3>Schnupperlektion sichern</h3>
+        <div class="price-line">${o.lehrer.reduce((m,l)=>{const n=parseInt(l.price.replace(/\D/g,''));return n<m?n:m;},999)===999?'Fr. 49':'Fr. '+o.lehrer.reduce((m,l)=>{const n=parseInt(l.price.replace(/\D/g,''));return n<m?n:m;},999)}<small> ab / Lektion</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 1. Schnupperlektion gratis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Schalt- oder Automatik</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> ${o.lehrer.length} Fahrlehrer in der Region</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Abholung am Bahnhof</li>
+        </ul>
+        <button class="btn btn-red" onclick="openBooking('auto','${o.region}')">Termin anfragen</button>
+        <a class="btn btn-ghost" href="tel:+41765063939" style="width:100%;justify-content:center;margin-top:.5rem">076 506 39 39</a>
+      </div>
+    </div></div>
+  </div>`;
+}).join('');
+
+/* ============ KURS-STANDORT MUSTERSEITEN (SEO-Demo) ============ */
+const KURS_ORTE={
+  'nhk-aarau':{
+    svc:'nothelfer', crumbSvc:'Nothelferkurs', crumbSvcView:'nothelfer',
+    h1:'Nothelferkurs Aarau',
+    lead:'Offizieller, ASTRA-anerkannter Nothelferkurs in Aarau – Voraussetzung für den Lernfahrausweis. Kurslokal nur 6 Gehminuten vom Bahnhof.',
+    seoUrl:'fahrschule-z.ch/nothelferkurs/aarau', seoTitle:'Nothelferkurs Aarau – ASTRA anerkannt | Fahrschule Z', seoDesc:'Nothelferkurs in Aarau (Freihofweg 2) zum Preis von Fr. 98 inkl. Ausweis. Jetzt online anmelden bei Fahrschule Z.',
+    info:[
+      {ic:'pin',l:'Adresse',v:'Freihofweg 2, 5000 Aarau'},
+      {ic:'clock',l:'Kurszeiten',v:'Sa + So · 1. Tag 18:00 – 21:00 Uhr, 2. Tag 08:30 – 16:30 Uhr'},
+      {ic:'tag',l:'Preis',v:'Fr. 98 (Fr. 67 Kurs + Fr. 31 ASTRA-Ausweis)'},
+      {ic:'check',l:'Umfang',v:'10 Kursstunden · Ausweis 6 Jahre gültig'},
+    ],
+    weg:'Das Kurslokal ist ca. 6 Min. zu Fuss vom Bahnhof Aarau erreichbar: beim Restaurant Chinatown rechts in den Freihofweg, dann 1. Strasse rechts.',
+    dates:['11.07.2026','12.07.2026','weitere Daten auf Anfrage'],
+    body:`<h2>Nothelferkurs in Aarau – das Wichtigste</h2>
+      <p>Der Nothelferkurs in Aarau (Nähe Bahnhof) richtet sich an alle Führerschein­erwerbenden für Auto oder Motorrad. Das erfolgreiche Absolvieren der 10 Kursstunden ist Voraussetzung, um das Gesuch für den Lernfahrausweis der Kategorien B oder A1/A einzureichen. Den Nothelferausweis erhältst du direkt nach Kursende – er ist 6 Jahre gültig.</p>
+      <h2>Kursinhalt</h2>
+      <ul><li>Absichern und Alarmieren am Unfallort</li><li>Gefahren erkennen, Selbstschutz</li><li>Druckverband, Lagerungen, Bergung aus dem Auto</li><li>Herzinfarkt und Schlaganfall erkennen</li><li>Reanimation mit einem oder zwei Helfern, Defibrillator</li></ul>
+      <p><em>Bereits im Besitz eines Führerausweises Kat. A1/A oder B? Dann bist du vom Nothelferkurs befreit – ebenso diplomiertes Pflegepersonal.</em></p>`
+  },
+  'vku-baden':{
+    svc:'vku', crumbSvc:'VKU', crumbSvcView:'vku',
+    h1:'VKU Baden – Verkehrskundeunterricht',
+    lead:'Obligatorischer Verkehrskundeunterricht (8 Lektionen) in Baden – direkt beim Bahnhof, abends oder Fr+Sa.',
+    seoUrl:'fahrschule-z.ch/verkehrskundeunterricht/vku-baden', seoTitle:'VKU Baden – Verkehrskunde beim Bahnhof | Fahrschule Z', seoDesc:'Verkehrskundeunterricht (VKU) in Baden, Stadtturmstr. 8. 8 Lektionen, abends oder Fr+Sa. Jetzt Platz reservieren.',
+    info:[
+      {ic:'pin',l:'Adresse',v:'Stadtturmstr. 8, 5400 Baden (Minerva, direkt am Bahnhof)'},
+      {ic:'clock',l:'Kurszeiten',v:'Mo + Di je 18:00 – 22:00 Uhr · oder Fr 18:00 – 22:00 + Sa 09:00 – 13:00 Uhr'},
+      {ic:'tag',l:'Preis',v:'Fr. 159 für Fahrschule-Z Schüler · Fr. 179 übrige (inkl. Lernmittel)'},
+      {ic:'check',l:'Umfang',v:'8 Lektionen (4×2) · unbegrenzt gültig'},
+    ],
+    weg:'Das Kurslokal befindet sich an der Stadtturmstr. 8 in unmittelbarer Nähe zum Bahnhof Baden – ideal mit dem ÖV erreichbar.',
+    dates:['Termine laufend','siehe Online-Anmeldung'],
+    body:`<h2>Verkehrskundeunterricht in Baden</h2>
+      <p>Vor der praktischen Fahrprüfung der Kategorien A, A1 oder B ist der Besuch des VKU obligatorisch. Der Kurs umfasst 8 Lektionen und motiviert dich zu einer defensiven, rücksichtsvollen Fahrweise – deine Wahrnehmung für Verkehrsabläufe und Gefahren wird gezielt geschult.</p>
+      <p><b>Wichtig:</b> Für die Teilnahme ist ein gültiger Lernfahrausweis der Kategorie B/B1 oder A1/A nötig. Nach dem Kurs wird der Besuch unmittelbar dem Strassenverkehrsamt gemeldet.</p>
+      <h2>Ablauf &amp; Varianten</h2>
+      <ul><li>2× abends während der Woche (Mo+Di, je 4 Lektionen), oder</li><li>Fr Abend + Sa Morgen (2×4 Lektionen)</li></ul>`
+  }
+};
+const ICONS={
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  tag:'<path d="M20 6 9 17l-5-5"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>'
+};
+document.getElementById('kursOrtContainer').innerHTML = Object.keys(KURS_ORTE).map(k=>{
+  const p=KURS_ORTE[k];
+  return `<div class="detail" id="view-${k}">
+    <div class="detail-hero"><div class="wrap">
+      <div class="crumb"><a onclick="go('home')">Start</a> › <a onclick="go('${p.crumbSvcView}')">${p.crumbSvc}</a> › ${p.h1.split(' ').slice(0,2).join(' ')}</div>
+      <h1>${p.h1}</h1>
+      <p>${p.lead}</p>
+      <button class="btn btn-red btn-lg" onclick="openBooking('${p.svc}')">Kurs buchen</button>
+    </div></div>
+    <div class="detail-body"><div class="wrap detail-cols">
+      <div class="prose">
+        <div class="infobox">${p.info.map(i=>`<div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[i.ic]}</svg><div><b>${i.l}</b><span>${i.v}</span></div></div>`).join('')}</div>
+        ${p.body}
+        <h2>Anreise</h2>
+        <p>${p.weg}</p>
+        <a class="btn btn-ghost" onclick="window.open('${maps(p.info[0].v+', Schweiz')}','_blank')" style="margin-bottom:1rem">In Google Maps öffnen</a>
+        <h2>Nächste Kursdaten</h2>
+        <div class="datechips">${p.dates.map(dt=>`<span>${dt}</span>`).join('')}</div>
+        <div class="seobox">
+          <div class="lbl">So würde diese Seite für Google aussehen (SEO-Demo)</div>
+          <div class="url">${p.seoUrl}</div>
+          <div class="ttl">${p.seoTitle}</div>
+          <div>${p.seoDesc}</div>
+          <div style="margin-top:.6rem;color:#8a93a6">Eigene URL · eigener <code>&lt;title&gt;</code> · eigene Meta-Description · <code>Course</code>/<code>LocalBusiness</code>-Markup – das bringt den lokalen SEO-Effekt.</div>
+        </div>
+      </div>
+      <div class="aside">
+        <h3>${p.h1.split(' ').slice(0,2).join(' ')}</h3>
+        <div class="price-line">${p.info[2].v.split('·')[0].split('(')[0].trim()}</div>
+        <ul>${p.info.map(i=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> ${i.l}: ${i.v}</li>`).join('')}</ul>
+        <button class="btn btn-red" onclick="openBooking('${p.svc}')">Jetzt anmelden</button>
+        <a class="btn btn-ghost" href="tel:+41765063939" style="width:100%;justify-content:center;margin-top:.5rem">076 506 39 39</a>
+      </div>
+    </div></div>
+  </div>`;
+}).join('');
+
+/* ============ ROUTER ============ */
+function go(view){
+  document.querySelectorAll('#view-home, .detail').forEach(v=>v.classList.remove('active'));
+  const el = document.getElementById(view==='home'?'view-home':'view-'+view);
+  (el||document.getElementById('view-home')).classList.add('active');
+  if(view==='nothelfer') initCHMap();
+  window.scrollTo({top:0,behavior:'instant'});
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+function scrollToId(id){setTimeout(()=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'});},60);}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+
+/* ============ BOOKING FLOW ============ */
+const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const DOW=['Mo','Di','Mi','Do','Fr','Sa','So'];
+function fmtISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function parseISO(s){const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmtDM(d){return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.';}
+function platz(n){return n+(n===1?' Platz':' Plätze');}
+const COURSE_SVCS=['nothelfer','vku'];
+function isCourse(){return COURSE_SVCS.includes(state.service);}
+function defaultRhy(svc){return svc==='vku'?'vku_frsa':'frsa';}
+function rhyForStandort(){
+  const list=state.service==='nothelfer'?NHK_ORTE:VKU_ORTE;
+  const s=list.find(x=>x.o===state.standort);
+  return (s&&s.rhy)||defaultRhy(state.service);
+}
+// Generiert die nächsten n Kurstermine ab heute nach Standort-Rhythmus – Demo, später mit echtem Kalender ersetzt.
+function upcomingCourseSessions(rhyKey,n){
+  const r=RHY[rhyKey]||RHY.frsa;
+  const today=new Date();today.setHours(0,0,0,0);
+  const out=[];let d=new Date(today);
+  while(out.length<n){
+    d.setDate(d.getDate()+1);
+    if(d.getDay()===r.w1){
+      const d2=new Date(d);d2.setDate(d.getDate()+r.off);
+      const id=fmtISO(d);
+      const label=r.abbr[0]+' '+fmtDM(d)+' + '+r.abbr[1]+' '+fmtDM(d2)+d2.getFullYear();
+      const seed=parseInt(id.replace(/-/g,''),10);
+      const plaetze=(seed%6)+1;
+      out.push({id:id,label:label,time:r.time,plaetze:plaetze});
+    }
+  }
+  return out;
+}
+function termFrame(svc){
+  const list=upcomingCourseSessions(defaultRhy(svc),4);
+  return `<div class="termin-frame">
+    <div class="th"><span>Nächste verfügbare Termine</span><span style="font-weight:600;opacity:.75;font-size:.78rem">Demo · später live aus Kalender</span></div>
+    ${list.map(s=>`<div class="termin-row">
+      <div class="dt">${s.label}<div class="tm">${s.time}</div></div>
+      <div class="pl ${s.plaetze<=2?'low':''}">${s.plaetze<=2?'nur '+platz(s.plaetze)+' frei':platz(s.plaetze)}</div>
+      <button class="btn btn-red" onclick="openBooking('${svc}')">Buchen</button>
+    </div>`).join('')}
+  </div>`;
+}
+const STEP_LABELS=['Schritt 1 von 5 · Angebot','Schritt 2 von 5 · Region','Schritt 3 von 5 · Datum & Zeit','Schritt 4 von 5 · Deine Angaben','Geschafft'];
+let state={};
+function resetState(){
+  const now=new Date();
+  state={step:0, service:null, region:null, meet:null, date:null, time:null,
+         standort:null, courseDate:null,
+         calY:now.getFullYear(), calM:now.getMonth(),
+         first:'',last:'',email:'',phone:'',gear:'',lang:'',note:''};
+}
+
+function openBooking(service,region,standort){
+  resetState();
+  if(service){state.service=service;state.step=1;}
+  if(standort && COURSE_SVCS.includes(service)){state.standort=standort;state.step=2;}
+  else if(region){state.region=region;state.step=2;}
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderStep();
+}
+function closeBooking(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeBooking();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBooking();});
+
+function nextStep(){
+  if(!validateStep())return;
+  if(state.step<4){state.step++;renderStep();}
+  else closeBooking();
+}
+function prevStep(){if(state.step>0){state.step--;renderStep();}}
+
+function validateStep(){
+  switch(state.step){
+    case 0: return !!state.service;
+    case 1: return isCourse()?!!state.standort:!!state.region;
+    case 2: return isCourse()?!!state.courseDate:!!(state.date&&state.time);
+    case 3: return validateForm();
+    default: return true;
+  }
+}
+
+function renderStep(){
+  // progress
+  document.querySelectorAll('#progress .seg').forEach((s,i)=>s.classList.toggle('done',i<=state.step));
+  const labels = isCourse()
+    ? ['Schritt 1/5 · Angebot','Schritt 2/5 · Standort','Schritt 3/5 · Kurstermin','Schritt 4/5 · Deine Angaben','Geschafft']
+    : ['Schritt 1/5 · Angebot','Schritt 2/5 · Region','Schritt 3/5 · Datum & Zeit','Schritt 4/5 · Deine Angaben','Geschafft'];
+  document.getElementById('stepLabel').textContent=labels[state.step];
+  const back=document.getElementById('backBtn'), next=document.getElementById('nextBtn');
+  back.classList.toggle('hide', state.step===0 || state.step===4);
+  if(state.step===4){next.textContent='Schliessen';next.disabled=false;}
+  else if(state.step===3){next.textContent='Anfrage senden';}
+  else {next.textContent='Weiter';}
+  next.disabled = !canProceed();
+  const body=document.getElementById('modalBody');
+  if(state.step===0)body.innerHTML=renderServiceStep();
+  if(state.step===1)body.innerHTML=isCourse()?renderCourseLocationStep():renderRegionStep();
+  if(state.step===2)body.innerHTML=isCourse()?renderCourseDateStep():renderDateStep();
+  if(state.step===3)body.innerHTML=renderFormStep();
+  if(state.step===4)body.innerHTML=renderConfirmStep();
+}
+
+function canProceed(){
+  switch(state.step){
+    case 0:return !!state.service;
+    case 1:return isCourse()?!!state.standort:!!state.region;
+    case 2:return isCourse()?!!state.courseDate:!!(state.date&&state.time);
+    case 3:return true; // validated on click
+    default:return true;
+  }
+}
+
+/* --- Kurs-Standort & Kurstermin Schritte --- */
+function renderCourseLocationStep(){
+  const list = state.service==='nothelfer'?NHK_ORTE:VKU_ORTE;
+  return `<h4>Standort wählen</h4>
+  <div class="desc">Wo möchtest du den ${state.service==='nothelfer'?'Nothelferkurs':'VKU'} besuchen?</div>
+  <div class="opt-list scroll">
+    ${list.map(s=>`
+      <button class="opt ${state.standort===s.o?'sel':''}" onclick="selStandort('${s.o.replace(/'/g,"\\'")}')">
+        <div class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><b>${s.o} <span style="font-size:.7rem;color:var(--muted)">${s.kt}</span></b><span>${s.ad}</span></div>
+      </button>`).join('')}
+  </div>`;
+}
+function selStandort(o){state.standort=o;state.courseDate=null;renderStep();}
+
+function renderCourseDateStep(){
+  const sessions=upcomingCourseSessions(rhyForStandort(),6);
+  return `<h4>Nächster freier Kurstermin</h4>
+  <div class="desc">Standort <b>${state.standort||'–'}</b> · wähle einen Termin. <b>Demo-Termine</b> – später live mit dem Kalender synchronisiert.</div>
+  <div class="opt-list">
+    ${sessions.map(s=>`
+      <button class="opt ${state.courseDate&&state.courseDate.id===s.id?'sel':''}" onclick="pickCourseDate('${s.id}')">
+        <div class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><b>${s.label}</b><span>${s.time} · ${s.plaetze<=2?'<b style="color:var(--red)">nur noch '+platz(s.plaetze)+'</b>':platz(s.plaetze)+' frei'}</span></div>
+      </button>`).join('')}
+  </div>`;
+}
+function pickCourseDate(id){
+  const sessions=upcomingCourseSessions(rhyForStandort(),6);
+  state.courseDate=sessions.find(s=>s.id===id);
+  renderStep();
+}
+
+function renderServiceStep(){
+  return `<h4>Was möchtest du buchen?</h4>
+  <div class="desc">Wähle das passende Angebot.</div>
+  <div class="opt-grid">
+    ${SERVICES.filter(s=>s.id!=='theorie').map(s=>`
+      <button class="opt ${state.service===s.id?'sel':''}" onclick="selService('${s.id}')">
+        <div class="oic">${svgWrap(s.icon)}</div>
+        <div><b>${s.title}</b><span>${s.desc.split('.')[0]}.</span></div>
+      </button>`).join('')}
+  </div>`;
+}
+function selService(id){state.service=id;renderStep();}
+
+function renderRegionStep(){
+  return `<h4>In welcher Region?</h4>
+  <div class="desc">Danach wählst du den genauen Treffpunkt.</div>
+  <div class="opt-list">
+    ${REGIONS.map(r=>`
+      <button class="opt ${state.region===r.id?'sel':''}" onclick="selRegion('${r.id}')">
+        <div class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><b>${r.name}</b><span>Treffpunkte: ${r.meet.slice(0,3).join(', ')} …</span></div>
+      </button>`).join('')}
+  </div>
+  ${state.region?renderMeetPicker():''}`;
+}
+function selRegion(id){state.region=id;if(state.meet&&!REGIONS.find(r=>r.id===id).meet.includes(state.meet))state.meet=null;renderStep();}
+function renderMeetPicker(){
+  const r=REGIONS.find(x=>x.id===state.region);
+  return `<div style="margin-top:1.2rem">
+    <label style="font-weight:600;font-size:.88rem;display:block;margin-bottom:.5rem">Treffpunkt (optional)</label>
+    <div class="choice-row">
+      ${r.meet.map(m=>`<button class="choice ${state.meet===m?'sel':''}" onclick="selMeet('${m}')">${m}</button>`).join('')}
+    </div></div>`;
+}
+function selMeet(m){state.meet=(state.meet===m?null:m);renderStep();}
+
+function renderDateStep(){
+  return `<h4>Wähle Tag & Uhrzeit</h4>
+  <div class="desc">Freie Zeiten sind unverbindlich – wir bestätigen deinen Wunschtermin.</div>
+  <div class="cal-wrap">
+    <div>
+      <div class="cal-head">
+        <b id="calTitle"></b>
+        <div class="cal-nav">
+          <button id="calPrev" onclick="calMove(-1)">‹</button>
+          <button onclick="calMove(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div id="slotArea"></div>
+  </div>`;
+}
+function buildCalendar(){
+  const grid=document.getElementById('calGrid');if(!grid)return;
+  document.getElementById('calTitle').textContent=MONTHS[state.calM]+' '+state.calY;
+  const today=new Date();today.setHours(0,0,0,0);
+  const firstDay=new Date(state.calY,state.calM,1);
+  let startDow=(firstDay.getDay()+6)%7; // Mon=0
+  const daysIn=new Date(state.calY,state.calM+1,0).getDate();
+  // disable prev nav if current month <= today's month
+  const prevBtn=document.getElementById('calPrev');
+  const thisMonthStart=new Date(state.calY,state.calM,1);
+  const realMonthStart=new Date(today.getFullYear(),today.getMonth(),1);
+  prevBtn.disabled = thisMonthStart<=realMonthStart;
+  let html=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<startDow;i++)html+='<div class="day empty"></div>';
+  for(let d=1;d<=daysIn;d++){
+    const date=new Date(state.calY,state.calM,d);
+    const dow=date.getDay();
+    const isPast=date<today;
+    const isSunday=dow===0;
+    const disabled=isPast||isSunday;
+    const iso=fmtISO(date);
+    const sel=state.date===iso;
+    html+=`<button class="day ${disabled?'disabled':''} ${sel?'sel':''}" ${disabled?'disabled':''} onclick="pickDate('${iso}')">${d}</button>`;
+  }
+  grid.innerHTML=html;
+  renderSlots();
+}
+function calMove(dir){
+  state.calM+=dir;
+  if(state.calM<0){state.calM=11;state.calY--;}
+  if(state.calM>11){state.calM=0;state.calY++;}
+  buildCalendar();
+}
+function pickDate(iso){state.date=iso;state.time=null;buildCalendar();document.getElementById('nextBtn').disabled=!canProceed();}
+function renderSlots(){
+  const area=document.getElementById('slotArea');if(!area)return;
+  if(!state.date){area.innerHTML='<div class="slots-empty">← Wähle zuerst einen Tag aus.</div>';return;}
+  const dateObj=parseISO(state.date);
+  const isSat=dateObj.getDay()===6;
+  // pseudo-availability based on date for realism
+  const baseTimes = isSat ? ['08:00','09:00','10:00','11:00'] : ['09:00','10:00','13:00','15:00','16:00','17:00','18:00'];
+  const seed=parseInt(state.date.replace(/-/g,''),10);
+  const d=parseISO(state.date);
+  const pretty=d.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'});
+  area.innerHTML=`<label style="font-weight:600;font-size:.88rem;display:block;margin-bottom:.4rem">Freie Zeiten · ${pretty}</label>
+   <div class="slots">${baseTimes.map((t,i)=>{
+      const taken=((seed+i*7)%5===0); // some slots "belegt"
+      const sel=state.time===t;
+      return `<button class="slot ${taken?'disabled':''} ${sel?'sel':''}" ${taken?'disabled':''} onclick="pickTime('${t}')">${t}</button>`;
+   }).join('')}</div>
+   <p style="font-size:.78rem;color:var(--muted);margin-top:.6rem">${isSat?'Samstag: vormittags':'Mo–Fr: 09:00–18:00'} · So geschlossen</p>`;
+}
+function pickTime(t){state.time=t;renderSlots();document.getElementById('nextBtn').disabled=!canProceed();
+  document.querySelectorAll('#slotArea .slot').forEach(s=>s.classList.toggle('sel',s.textContent===t&&!s.classList.contains('disabled')));}
+
+function renderFormStep(){
+  return `<h4>Deine Angaben</h4>
+  <div class="desc">Damit dein Fahrlehrer dich erreichen kann.</div>
+  <div class="row2">
+    <div class="field" id="f-first"><label>Vorname *</label><input type="text" value="${state.first}" oninput="state.first=this.value" placeholder="Vorname"><div class="msg">Bitte ausfüllen</div></div>
+    <div class="field" id="f-last"><label>Nachname *</label><input type="text" value="${state.last}" oninput="state.last=this.value" placeholder="Nachname"><div class="msg">Bitte ausfüllen</div></div>
+  </div>
+  <div class="row2">
+    <div class="field" id="f-email"><label>E-Mail *</label><input type="email" value="${state.email}" oninput="state.email=this.value" placeholder="name@mail.ch"><div class="msg">Gültige E-Mail nötig</div></div>
+    <div class="field" id="f-phone"><label>Telefon *</label><input type="tel" value="${state.phone}" oninput="state.phone=this.value" placeholder="079 …"><div class="msg">Bitte ausfüllen</div></div>
+  </div>
+  ${state.service==='auto'?`
+  <div class="field"><label>Fahrzeug</label>
+    <div class="choice-row">
+      <button class="choice ${state.gear==='Schaltgetriebe'?'sel':''}" onclick="state.gear='Schaltgetriebe';renderStep()">Schaltgetriebe</button>
+      <button class="choice ${state.gear==='Automatik'?'sel':''}" onclick="state.gear='Automatik';renderStep()">Automatik</button>
+      <button class="choice ${state.gear==='Egal'?'sel':''}" onclick="state.gear='Egal';renderStep()">Noch unklar</button>
+    </div></div>`:''}
+  <div class="field"><label>Wunschsprache (optional)</label>
+    <select onchange="state.lang=this.value">
+      <option value="">Deutsch (Standard)</option>
+      <option ${state.lang==='Englisch'?'selected':''}>Englisch</option>
+      <option ${state.lang==='Italienisch'?'selected':''}>Italienisch</option>
+      <option ${state.lang==='Französisch'?'selected':''}>Französisch</option>
+      <option ${state.lang==='Albanisch'?'selected':''}>Albanisch</option>
+      <option ${state.lang==='Spanisch'?'selected':''}>Spanisch</option>
+      <option ${state.lang==='Andere'?'selected':''}>Andere</option>
+    </select></div>
+  <div class="field"><label>Nachricht (optional)</label><textarea rows="2" oninput="state.note=this.value" placeholder="z. B. Anfänger, schon Lektionen gehabt …">${state.note}</textarea></div>`;
+}
+function validateForm(){
+  let ok=true;
+  const set=(id,cond)=>{const el=document.getElementById(id);if(el){el.classList.toggle('err',!cond);if(!cond)ok=false;}};
+  set('f-first',state.first.trim().length>0);
+  set('f-last',state.last.trim().length>0);
+  set('f-email',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email));
+  set('f-phone',state.phone.trim().length>=6);
+  return ok;
+}
+
+function renderConfirmStep(){
+  const s=SERVICES.find(x=>x.id===state.service);
+  const r=REGIONS.find(x=>x.id===state.region);
+  const d=state.date?parseISO(state.date).toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'–';
+  return `<div style="text-align:center;padding-top:.5rem">
+    <div class="confirm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h4 style="text-align:center">Anfrage bereit, ${state.first||'super'}!</h4>
+    <div class="desc" style="margin-bottom:1.2rem">Wir melden uns bei dir, um deinen Wunschtermin zu bestätigen.</div>
+  </div>
+  <div class="summary">
+    <div class="sl"><span>Angebot</span><b>${s?s.title:'–'}</b></div>
+    ${isCourse()
+      ? `<div class="sl"><span>Standort</span><b>${state.standort||'–'}</b></div>
+         <div class="sl"><span>Kurstermin</span><b>${state.courseDate?state.courseDate.label:'–'}</b></div>
+         <div class="sl"><span>Zeiten</span><b>${state.courseDate?state.courseDate.time:'–'}</b></div>`
+      : `<div class="sl"><span>Region</span><b>${r?r.name:'–'}</b></div>
+         ${state.meet?`<div class="sl"><span>Treffpunkt</span><b>${state.meet}</b></div>`:''}
+         <div class="sl"><span>Datum</span><b>${d}</b></div>
+         <div class="sl"><span>Uhrzeit</span><b>${state.time||'–'} Uhr</b></div>`}
+    ${state.gear?`<div class="sl"><span>Fahrzeug</span><b>${state.gear}</b></div>`:''}
+    ${state.lang?`<div class="sl"><span>Sprache</span><b>${state.lang}</b></div>`:''}
+    <div class="sl"><span>Kontakt</span><b>${state.first} ${state.last}<br>${state.phone} · ${state.email}</b></div>
+  </div>
+  <div class="preview-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span>Dies ist eine Design-Vorschau. Es wird <b>keine</b> echte Buchung ausgelöst und keine Daten gespeichert oder versendet.</span>
+  </div>`;
+}
+
+/* re-build calendar after date step renders */
+const _origRender=renderStep;
+renderStep=function(){_origRender();if(state.step===2 && !isCourse())buildCalendar();};
+
+// Schweizkarte vorladen (asynchron; Fallback intern)
+initCHMap();
+</script>
+</body>
+</html>
